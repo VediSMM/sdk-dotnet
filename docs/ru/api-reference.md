@@ -1,6 +1,6 @@
 # Справочник API .NET SDK
 
-Все 94 пользовательские операции доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.
+Все 108 пользовательские операции доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.
 
 ## Система
 
@@ -137,13 +137,37 @@
 | `sdk.Jobs.GetPublicationJobAsync(options, cancellationToken)` | `GET` | `/jobs/{job_id}` | `jobs:read` |
 | `sdk.Jobs.ListPublicationJobsAsync(options, cancellationToken)` | `GET` | `/jobs` | `jobs:read` |
 | `sdk.Jobs.PublishPostAsync(options, cancellationToken)` | `POST` | `/posts/{id}/publish` | `posts:publish` |
+| `sdk.Jobs.RecoverPostTargetAsync(options, cancellationToken)` | `POST` | `/posts/{id}/recover` | `posts:publish` |
 | `sdk.Jobs.RetryPostTargetsAsync(options, cancellationToken)` | `POST` | `/posts/{id}/retry` | `posts:publish` |
 
 ## Календарь
 
 | Метод SDK | HTTP | Путь | Права |
 | --- | --- | --- | --- |
+| `sdk.Calendar.CommitCalendarImportAsync(options, cancellationToken)` | `POST` | `/calendar/import/commit` | `posts:publish`, `posts:write` |
+| `sdk.Calendar.GetCalendarReadinessAsync(options, cancellationToken)` | `GET` | `/calendar/readiness` | `calendar:read` |
 | `sdk.Calendar.ListCalendarEventsAsync(options, cancellationToken)` | `GET` | `/calendar` | `calendar:read` |
+| `sdk.Calendar.PreviewCalendarImportAsync(options, cancellationToken)` | `POST` | `/calendar/import/preview` | `posts:read` |
+
+## Projects
+
+| Метод SDK | HTTP | Путь | Права |
+| --- | --- | --- | --- |
+| `sdk.Projects.ArchiveProjectAsync(options, cancellationToken)` | `DELETE` | `/projects/{project_id}` | `projects:write` |
+| `sdk.Projects.AttachProjectAssetAsync(options, cancellationToken)` | `POST` | `/projects/{project_id}/assets` | `media:write`, `projects:write` |
+| `sdk.Projects.CreateProjectAsync(options, cancellationToken)` | `POST` | `/projects` | `projects:write` |
+| `sdk.Projects.GetProjectAsync(options, cancellationToken)` | `GET` | `/projects/{project_id}` | `projects:read` |
+| `sdk.Projects.ListProjectsAsync(options, cancellationToken)` | `GET` | `/projects` | `projects:read` |
+| `sdk.Projects.UpdateProjectAsync(options, cancellationToken)` | `PATCH` | `/projects/{project_id}` | `projects:write` |
+
+## Plugin publications
+
+| Метод SDK | HTTP | Путь | Права |
+| --- | --- | --- | --- |
+| `sdk.PluginPublications.CreatePluginPublicationDraftAsync(options, cancellationToken)` | `POST` | `/plugin-publications/drafts` | `posts:write` |
+| `sdk.PluginPublications.PreflightPluginPublicationAsync(options, cancellationToken)` | `POST` | `/plugin-publications/{id}/preflight` | `posts:read` |
+| `sdk.PluginPublications.PublishPluginPublicationAsync(options, cancellationToken)` | `POST` | `/plugin-publications/{id}/publish` | `posts:publish` |
+| `sdk.PluginPublications.SchedulePluginPublicationAsync(options, cancellationToken)` | `POST` | `/plugin-publications/{id}/schedule` | `posts:publish` |
 
 ## Аналитика
 

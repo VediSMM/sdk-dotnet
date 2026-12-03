@@ -53,6 +53,16 @@ public sealed class JobsService : ServiceBase
         CancellationToken cancellationToken = default) =>
         CallAsync("publishPost", options, cancellationToken);
 
+    /// <summary>Calls the canonical <c>recoverPostTarget</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("recoverPostTarget")]
+    public Task<ApiResponse> RecoverPostTargetAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("recoverPostTarget", options, cancellationToken);
+
     /// <summary>Calls the canonical <c>retryPostTargets</c> operation.</summary>
     /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
     /// <param name="cancellationToken">Cooperative request cancellation.</param>

@@ -1,6 +1,6 @@
 # VediSMM SDK для .NET
 
-Нативный клиент для .NET 8+ ко всем 94 операциям публичного пользовательского API VediSMM v1. В SDK есть безопасный переиспользуемый HTTP-транспорт, `Task`/`CancellationToken`, типизированные ошибки, курсорная пагинация, конечное ожидание заданий, потоковая передача, идемпотентность и проверка вебхуков по исходным байтам. Административных методов намеренно нет.
+Нативный клиент для .NET 8+ ко всем 108 операциям публичного пользовательского API VediSMM v1. В SDK есть безопасный переиспользуемый HTTP-транспорт, `Task`/`CancellationToken`, типизированные ошибки, курсорная пагинация, конечное ожидание заданий, потоковая передача, идемпотентность и проверка вебхуков по исходным байтам. Административных методов намеренно нет.
 
 [English README](README.md) · [Руководство](docs/ru/guide.md) · [Справочник API](docs/ru/api-reference.md) · [Документация API VediSMM](https://vedismm.ru/docs/api)
 
@@ -13,7 +13,7 @@
 До настройки доверенной публикации в NuGet соберите точный тег в локальный каталог пакетов:
 
 ```bash
-git clone --branch v0.2.0 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
+git clone --branch v0.3.0 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
 cd sdk-dotnet
 dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifacts
 ```
@@ -21,7 +21,7 @@ dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifa
 Подключите нативный пакет в своём проекте:
 
 ```bash
-dotnet add package VediSMM --version 0.2.0 --source ../sdk-dotnet/artifacts
+dotnet add package VediSMM --version 0.3.0 --source ../sdk-dotnet/artifacts
 ```
 
 ## Быстрый старт
@@ -78,7 +78,7 @@ Destination передаётся неизменённой строкой. Про
 
 ## Контракт
 
-- версия контракта API: `1.1.0`
-- SHA-256 контракта: `08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a`
-- пользовательские операции: `94/94`
+- версия контракта API: `1.5.0`
+- SHA-256 контракта: `c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53`
+- пользовательские операции: `108/108`
 - лицензия: MIT

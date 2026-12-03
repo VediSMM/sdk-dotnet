@@ -11,10 +11,10 @@ $manifest = json_decode(
 $operations = $manifest['operations'] ?? [];
 $contractVersion = $manifest['contract_version'] ?? null;
 $contractHash = $manifest['contract_sha256'] ?? null;
-if (!is_array($operations) || count($operations) !== 94
-    || $contractVersion !== '1.1.0'
-    || $contractHash !== '08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a') {
-    throw new RuntimeException('The .NET generator requires the exact canonical 1.1.0/94-operation manifest.');
+if (!is_array($operations) || count($operations) !== 108
+    || $contractVersion !== '1.5.0'
+    || $contractHash !== 'c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53') {
+    throw new RuntimeException('The .NET generator requires the exact canonical 1.5.0/108-operation manifest.');
 }
 
 $services = [
@@ -33,6 +33,8 @@ $services = [
     'Posts' => ['Posts', 'PostsService'],
     'Publication jobs' => ['Jobs', 'JobsService'],
     'Calendar' => ['Calendar', 'CalendarService'],
+    'Projects' => ['Projects', 'ProjectsService'],
+    'Plugin publications' => ['PluginPublications', 'PluginPublicationsService'],
     'Analytics' => ['Analytics', 'AnalyticsService'],
     'Webhooks' => ['Webhooks', 'WebhooksService'],
     'Tracking links' => ['TrackingLinks', 'TrackingLinksService'],
@@ -92,7 +94,7 @@ using System.Collections.ObjectModel;
 
 namespace VediSMM;
 
-/// <summary>Canonical immutable user-operation catalog for API contract 1.1.0.</summary>
+/// <summary>Canonical immutable user-operation catalog for API contract 1.5.0.</summary>
 public static class OperationCatalog
 {
     private static readonly FrozenDictionary<string, ApiOperation> Operations =
@@ -101,7 +103,7 @@ public static class OperationCatalog
 %s
         }.ToFrozenDictionary(StringComparer.Ordinal);
 
-    /// <summary>Gets all 94 public user operations by canonical operation ID.</summary>
+    /// <summary>Gets all 108 public user operations by canonical operation ID.</summary>
     public static IReadOnlyDictionary<string, ApiOperation> All => Operations;
 
     internal static ReadOnlyCollection<string> R(params string[] values) => Array.AsReadOnly(values);
@@ -547,8 +549,8 @@ function apiReference(array $services, array $grouped, array $headings, bool $ru
         $russian ? '# Справочник API .NET SDK' : '# .NET SDK API reference',
         '',
         $russian
-            ? 'Все 94 пользовательские операции доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.'
-            : 'All 94 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.',
+            ? 'Все 108 пользовательские операции доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.'
+            : 'All 108 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.',
         '',
     ];
     foreach ($services as $tag => [$property]) {

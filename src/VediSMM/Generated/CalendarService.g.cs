@@ -13,6 +13,26 @@ public sealed class CalendarService : ServiceBase
     {
     }
 
+    /// <summary>Calls the canonical <c>commitCalendarImport</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("commitCalendarImport")]
+    public Task<ApiResponse> CommitCalendarImportAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("commitCalendarImport", options, cancellationToken);
+
+    /// <summary>Calls the canonical <c>getCalendarReadiness</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("getCalendarReadiness")]
+    public Task<ApiResponse> GetCalendarReadinessAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("getCalendarReadiness", options, cancellationToken);
+
     /// <summary>Calls the canonical <c>listCalendarEvents</c> operation.</summary>
     /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
     /// <param name="cancellationToken">Cooperative request cancellation.</param>
@@ -22,4 +42,14 @@ public sealed class CalendarService : ServiceBase
         CallOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync("listCalendarEvents", options, cancellationToken);
+
+    /// <summary>Calls the canonical <c>previewCalendarImport</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("previewCalendarImport")]
+    public Task<ApiResponse> PreviewCalendarImportAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("previewCalendarImport", options, cancellationToken);
 }

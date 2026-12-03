@@ -17,6 +17,15 @@ namespace VediSMM.Tests;
 
 public sealed partial class ContractTests
 {
+    [Fact]
+    public void CalendarImportAndRecoveryOperationsArePublished()
+    {
+        Assert.Contains("getCalendarReadiness", OperationCatalog.All.Keys);
+        Assert.Contains("previewCalendarImport", OperationCatalog.All.Keys);
+        Assert.Contains("commitCalendarImport", OperationCatalog.All.Keys);
+        Assert.Contains("recoverPostTarget", OperationCatalog.All.Keys);
+    }
+
     private static readonly IReadOnlyList<string> ExistingCallOptionProperties = Array.AsReadOnly(new[]
     {
         "Path", "Query", "Headers", "JsonBody", "RawBody", "ContentFactory", "ContentType",
@@ -73,7 +82,7 @@ public sealed partial class ContractTests
             .Order(StringComparer.Ordinal)
             .ToArray();
 
-        Assert.Equal(94, ids.Length);
+        Assert.Equal(108, ids.Length);
         Assert.Equal(ids, OperationCatalog.All.Keys.Order(StringComparer.Ordinal));
         Assert.DoesNotContain(ids, id => id.Contains("admin", StringComparison.OrdinalIgnoreCase));
 
@@ -88,7 +97,7 @@ public sealed partial class ContractTests
             .ToArray();
 
         Assert.Equal(ids, owned);
-        Assert.Equal(19, VediSmm.ServiceTypes.Count);
+        Assert.Equal(21, VediSmm.ServiceTypes.Count);
     }
 
     [Fact]
@@ -97,15 +106,15 @@ public sealed partial class ContractTests
         using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(
             Path.Combine(AppContext.BaseDirectory, "contract", "sdk-operations.json")));
 
-        Assert.Equal("1.1.0", manifest.RootElement.GetProperty("contract_version").GetString());
+        Assert.Equal("1.5.0", manifest.RootElement.GetProperty("contract_version").GetString());
         Assert.Equal(
-            "08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a",
+            "c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53",
             manifest.RootElement.GetProperty("contract_sha256").GetString());
 
         Dictionary<string, JsonElement> operations = manifest.RootElement.GetProperty("operations")
             .EnumerateArray()
             .ToDictionary(operation => operation.GetProperty("operation_id").GetString()!, StringComparer.Ordinal);
-        Assert.Equal(94, operations.Count);
+        Assert.Equal(108, operations.Count);
         Assert.Equal(11, operations.Values.Count(operation =>
             operation.GetProperty("tag").GetString()!.StartsWith("Tracking ", StringComparison.Ordinal)));
         Assert.Equal(
@@ -196,7 +205,7 @@ public sealed partial class ContractTests
             }
         }
 
-        Assert.Equal(94, calls);
+        Assert.Equal(108, calls);
     }
 
     [Fact]

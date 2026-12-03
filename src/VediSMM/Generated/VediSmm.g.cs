@@ -29,6 +29,8 @@ public sealed class VediSmm : IDisposable
             ["Posts"] = typeof(PostsService),
             ["Jobs"] = typeof(JobsService),
             ["Calendar"] = typeof(CalendarService),
+            ["Projects"] = typeof(ProjectsService),
+            ["PluginPublications"] = typeof(PluginPublicationsService),
             ["Analytics"] = typeof(AnalyticsService),
             ["Webhooks"] = typeof(WebhooksService),
             ["TrackingLinks"] = typeof(TrackingLinksService),
@@ -74,6 +76,8 @@ public sealed class VediSmm : IDisposable
         Posts = new PostsService(Client);
         Jobs = new JobsService(Client);
         Calendar = new CalendarService(Client);
+        Projects = new ProjectsService(Client);
+        PluginPublications = new PluginPublicationsService(Client);
         Analytics = new AnalyticsService(Client);
         Webhooks = new WebhooksService(Client);
         TrackingLinks = new TrackingLinksService(Client);
@@ -127,6 +131,12 @@ public sealed class VediSmm : IDisposable
 
     /// <summary>Gets the Calendar service.</summary>
     public CalendarService Calendar { get; }
+
+    /// <summary>Gets the Projects service.</summary>
+    public ProjectsService Projects { get; }
+
+    /// <summary>Gets the Plugin publications service.</summary>
+    public PluginPublicationsService PluginPublications { get; }
 
     /// <summary>Gets the Analytics service.</summary>
     public AnalyticsService Analytics { get; }
