@@ -18,6 +18,7 @@ public sealed class VediSmm : IDisposable
             ["Auth"] = typeof(AuthService),
             ["Profile"] = typeof(ProfileService),
             ["Sessions"] = typeof(SessionsService),
+            ["Agency"] = typeof(AgencyService),
             ["Audit"] = typeof(AuditService),
             ["PersonalTokens"] = typeof(PersonalTokensService),
             ["Preferences"] = typeof(PreferencesService),
@@ -65,6 +66,7 @@ public sealed class VediSmm : IDisposable
         Auth = new AuthService(Client);
         Profile = new ProfileService(Client);
         Sessions = new SessionsService(Client);
+        Agency = new AgencyService(Client);
         Audit = new AuditService(Client);
         PersonalTokens = new PersonalTokensService(Client);
         Preferences = new PreferencesService(Client);
@@ -98,6 +100,9 @@ public sealed class VediSmm : IDisposable
 
     /// <summary>Gets the Sessions service.</summary>
     public SessionsService Sessions { get; }
+
+    /// <summary>Gets the Agency service.</summary>
+    public AgencyService Agency { get; }
 
     /// <summary>Gets the Audit service.</summary>
     public AuditService Audit { get; }

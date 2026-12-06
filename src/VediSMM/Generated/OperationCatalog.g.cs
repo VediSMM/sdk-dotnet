@@ -18,6 +18,7 @@ public static class OperationCatalog
             ["attachProjectAsset"] = new("attachProjectAsset", "POST", "/projects/{project_id}/assets", true, OperationCatalog.R("media:write", "projects:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "etag_response")),
             ["cancelAccountConnection"] = new("cancelAccountConnection", "DELETE", "/connection-sessions/{id}", true, OperationCatalog.R("accounts:write"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["changePassword"] = new("changePassword", "PUT", "/me/password", true, OperationCatalog.R("profile:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated")),
+            ["checkCommentAttachmentCapabilities"] = new("checkCommentAttachmentCapabilities", "POST", "/accounts/{id}/comment-attachment-capabilities", true, OperationCatalog.R("accounts:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["checkPostConstraints"] = new("checkPostConstraints", "POST", "/posts/constraints", true, OperationCatalog.R("posts:read"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated")),
             ["commitCalendarImport"] = new("commitCalendarImport", "POST", "/calendar/import/commit", true, OperationCatalog.R("posts:publish", "posts:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "idempotency_key")),
             ["confirmAccountConnection"] = new("confirmAccountConnection", "POST", "/connection-sessions/{id}/confirm", true, OperationCatalog.R("accounts:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "idempotency_key")),
@@ -66,7 +67,9 @@ public static class OperationCatalog
             ["getTrackingLink"] = new("getTrackingLink", "GET", "/tracking-links/{id}", true, OperationCatalog.R("tracking:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "etag_response", "service_unavailable")),
             ["getWebhook"] = new("getWebhook", "GET", "/webhooks/{webhook_id}", true, OperationCatalog.R("webhooks:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "etag_response")),
             ["getWebhookDelivery"] = new("getWebhookDelivery", "GET", "/webhooks/{webhook_id}/deliveries/{delivery_id}", true, OperationCatalog.R("webhooks:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
+            ["inviteAgencyClient"] = new("inviteAgencyClient", "POST", "/agency/clients", true, OperationCatalog.R("agency:write"), OperationCatalog.R("application/json"), OperationCatalog.R("async_job", "authenticated")),
             ["listAccounts"] = new("listAccounts", "GET", "/accounts", true, OperationCatalog.R("accounts:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
+            ["listAgencyClients"] = new("listAgencyClients", "GET", "/agency/clients", true, OperationCatalog.R("agency:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["listAnalyticsPosts"] = new("listAnalyticsPosts", "GET", "/analytics/posts", true, OperationCatalog.R("analytics:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
             ["listAuditEvents"] = new("listAuditEvents", "GET", "/audit-events", true, OperationCatalog.R("profile:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
             ["listCalendarEvents"] = new("listCalendarEvents", "GET", "/calendar", true, OperationCatalog.R("calendar:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
@@ -102,6 +105,7 @@ public static class OperationCatalog
             ["resetPassword"] = new("resetPassword", "POST", "/auth/reset-password", false, OperationCatalog.R(), OperationCatalog.R("application/json"), OperationCatalog.R("service_unavailable")),
             ["retryPostTargets"] = new("retryPostTargets", "POST", "/posts/{id}/retry", true, OperationCatalog.R("posts:publish"), OperationCatalog.R("application/json"), OperationCatalog.R("async_job", "authenticated", "idempotency_key")),
             ["retryWebhookDelivery"] = new("retryWebhookDelivery", "POST", "/webhooks/{webhook_id}/deliveries/{delivery_id}/retry", true, OperationCatalog.R("webhooks:write"), OperationCatalog.R("application/json"), OperationCatalog.R("async_job", "authenticated", "idempotency_key")),
+            ["revokeAgencyClient"] = new("revokeAgencyClient", "DELETE", "/agency/clients/{id}", true, OperationCatalog.R("agency:write"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["revokePersonalToken"] = new("revokePersonalToken", "DELETE", "/personal-tokens/{id}", true, OperationCatalog.R("profile:write"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["revokeSession"] = new("revokeSession", "DELETE", "/sessions/{id}", true, OperationCatalog.R("profile:write"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["rotatePersonalToken"] = new("rotatePersonalToken", "POST", "/personal-tokens/{id}/rotate", true, OperationCatalog.R("profile:write"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
@@ -123,7 +127,7 @@ public static class OperationCatalog
             ["verifyEmail"] = new("verifyEmail", "POST", "/auth/email/verify", false, OperationCatalog.R(), OperationCatalog.R("application/json"), OperationCatalog.R("service_unavailable")),
         }.ToFrozenDictionary(StringComparer.Ordinal);
 
-    /// <summary>Gets all 108 public user operations by canonical operation ID.</summary>
+    /// <summary>Gets all 112 public user operations by canonical operation ID.</summary>
     public static IReadOnlyDictionary<string, ApiOperation> All => Operations;
 
     internal static ReadOnlyCollection<string> R(params string[] values) => Array.AsReadOnly(values);

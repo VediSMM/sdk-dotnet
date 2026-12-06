@@ -1,6 +1,6 @@
 # .NET SDK API reference
 
-All 108 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.
+All 112 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.
 
 ## System
 
@@ -39,6 +39,14 @@ All 108 user operations are exposed as asynchronous `Task<ApiResponse>` methods.
 | `sdk.Sessions.GetSessionAsync(options, cancellationToken)` | `GET` | `/sessions/{id}` | `profile:read` |
 | `sdk.Sessions.ListSessionsAsync(options, cancellationToken)` | `GET` | `/sessions` | `profile:read` |
 | `sdk.Sessions.RevokeSessionAsync(options, cancellationToken)` | `DELETE` | `/sessions/{id}` | `profile:write` |
+
+## Agency
+
+| SDK method | HTTP | Path | Scopes |
+| --- | --- | --- | --- |
+| `sdk.Agency.InviteAgencyClientAsync(options, cancellationToken)` | `POST` | `/agency/clients` | `agency:write` |
+| `sdk.Agency.ListAgencyClientsAsync(options, cancellationToken)` | `GET` | `/agency/clients` | `agency:read` |
+| `sdk.Agency.RevokeAgencyClientAsync(options, cancellationToken)` | `DELETE` | `/agency/clients/{id}` | `agency:write` |
 
 ## Audit
 
@@ -89,6 +97,7 @@ All 108 user operations are exposed as asynchronous `Task<ApiResponse>` methods.
 
 | SDK method | HTTP | Path | Scopes |
 | --- | --- | --- | --- |
+| `sdk.Accounts.CheckCommentAttachmentCapabilitiesAsync(options, cancellationToken)` | `POST` | `/accounts/{id}/comment-attachment-capabilities` | `accounts:read` |
 | `sdk.Accounts.DisconnectAccountAsync(options, cancellationToken)` | `DELETE` | `/accounts/{id}` | `accounts:write` |
 | `sdk.Accounts.GetAccountAsync(options, cancellationToken)` | `GET` | `/accounts/{id}` | `accounts:read` |
 | `sdk.Accounts.ListAccountsAsync(options, cancellationToken)` | `GET` | `/accounts` | `accounts:read` |

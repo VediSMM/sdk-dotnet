@@ -1,6 +1,6 @@
 # VediSMM .NET SDK
 
-Native .NET 8+ client for all 108 operations of the VediSMM public user API v1. It provides a reusable secure HTTP transport, `Task`/`CancellationToken`, typed exceptions, cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
+Native .NET 8+ client for all 112 operations of the VediSMM public user API v1. It provides a reusable secure HTTP transport, `Task`/`CancellationToken`, typed exceptions, cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
 
 [Русская документация](README.ru.md) · [English guide](docs/en/guide.md) · [API reference](docs/en/api-reference.md) · [VediSMM API docs](https://vedismm.ru/docs/api)
 
@@ -13,7 +13,7 @@ Native .NET 8+ client for all 108 operations of the VediSMM public user API v1. 
 Until NuGet trusted publishing is configured, build the exact immutable source tag into a local package directory:
 
 ```bash
-git clone --branch v0.4.0 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
+git clone --branch v0.5.0 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
 cd sdk-dotnet
 dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifacts
 ```
@@ -21,7 +21,7 @@ dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifa
 Then add the native package to a consumer project:
 
 ```bash
-dotnet add package VediSMM --version 0.4.0 --source ../sdk-dotnet/artifacts
+dotnet add package VediSMM --version 0.5.0 --source ../sdk-dotnet/artifacts
 ```
 
 ## Quick start
@@ -78,9 +78,9 @@ See the [guide](docs/en/guide.md) for tracking settings, analytics, authenticati
 
 ## Contract
 
-- API contract: `1.6.0`
-- Contract SHA-256: `d3e44415ce57e5ac2155410eacabb6e37f3bb5cfb629c693664814d357265fad`
-- User operations: `108/108`
+- API contract: `1.8.0`
+- Contract SHA-256: `1d2bde0a12794f32a25a91a5654cd2b872caaba7418c87ec0caa59d4a15ff5a3`
+- User operations: `112/112`
 - License: MIT
 
 ## Photos in a VK first comment
@@ -90,3 +90,7 @@ Upload JPEG or PNG images with the media upload operation. Pass up to ten media 
 To retain original bytes and metadata in VediSMM storage, set the text multipart field `preserve_original` to `true`.
 
 In `CallOptions.ContentFactory`, add `new StringContent("true")` under the name `preserve_original`.
+
+## Agency clients
+
+The agency service exposes `listAgencyClients`, `inviteAgencyClient` and `revokeAgencyClient` using `agency:read` / `agency:write`. Clients confirm invitations in the web dashboard.

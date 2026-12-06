@@ -82,7 +82,7 @@ public sealed partial class ContractTests
             .Order(StringComparer.Ordinal)
             .ToArray();
 
-        Assert.Equal(108, ids.Length);
+        Assert.Equal(112, ids.Length);
         Assert.Equal(ids, OperationCatalog.All.Keys.Order(StringComparer.Ordinal));
         Assert.DoesNotContain(ids, id => id.Contains("admin", StringComparison.OrdinalIgnoreCase));
 
@@ -97,7 +97,7 @@ public sealed partial class ContractTests
             .ToArray();
 
         Assert.Equal(ids, owned);
-        Assert.Equal(21, VediSmm.ServiceTypes.Count);
+        Assert.Equal(22, VediSmm.ServiceTypes.Count);
     }
 
     [Fact]
@@ -106,15 +106,15 @@ public sealed partial class ContractTests
         using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(
             Path.Combine(AppContext.BaseDirectory, "contract", "sdk-operations.json")));
 
-        Assert.Equal("1.6.0", manifest.RootElement.GetProperty("contract_version").GetString());
+        Assert.Equal("1.8.0", manifest.RootElement.GetProperty("contract_version").GetString());
         Assert.Equal(
-            "d3e44415ce57e5ac2155410eacabb6e37f3bb5cfb629c693664814d357265fad",
+            "1d2bde0a12794f32a25a91a5654cd2b872caaba7418c87ec0caa59d4a15ff5a3",
             manifest.RootElement.GetProperty("contract_sha256").GetString());
 
         Dictionary<string, JsonElement> operations = manifest.RootElement.GetProperty("operations")
             .EnumerateArray()
             .ToDictionary(operation => operation.GetProperty("operation_id").GetString()!, StringComparer.Ordinal);
-        Assert.Equal(108, operations.Count);
+        Assert.Equal(112, operations.Count);
         Assert.Equal(11, operations.Values.Count(operation =>
             operation.GetProperty("tag").GetString()!.StartsWith("Tracking ", StringComparison.Ordinal)));
         Assert.Equal(
@@ -205,7 +205,7 @@ public sealed partial class ContractTests
             }
         }
 
-        Assert.Equal(108, calls);
+        Assert.Equal(112, calls);
     }
 
     [Fact]

@@ -389,8 +389,8 @@ public sealed class VediSmmClient : IDisposable
     {
         var request = new HttpRequestMessage(new HttpMethod(operation.Method), BuildUri(operation, call));
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        request.Headers.UserAgent.ParseAdd("VediSMM-DotNet/0.4.0");
-        request.Headers.TryAddWithoutValidation("X-SDK-Version", "0.4.0");
+        request.Headers.UserAgent.ParseAdd("VediSMM-DotNet/0.5.0");
+        request.Headers.TryAddWithoutValidation("X-SDK-Version", "0.5.0");
         if (token is not null)
         {
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
