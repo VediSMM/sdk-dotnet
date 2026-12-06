@@ -13,7 +13,7 @@
 До настройки доверенной публикации в NuGet соберите точный тег в локальный каталог пакетов:
 
 ```bash
-git clone --branch v0.3.0 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
+git clone --branch v0.4.0 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
 cd sdk-dotnet
 dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifacts
 ```
@@ -21,7 +21,7 @@ dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifa
 Подключите нативный пакет в своём проекте:
 
 ```bash
-dotnet add package VediSMM --version 0.3.0 --source ../sdk-dotnet/artifacts
+dotnet add package VediSMM --version 0.4.0 --source ../sdk-dotnet/artifacts
 ```
 
 ## Быстрый старт
@@ -78,7 +78,13 @@ Destination передаётся неизменённой строкой. Про
 
 ## Контракт
 
-- версия контракта API: `1.5.0`
-- SHA-256 контракта: `c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53`
+- версия контракта API: `1.6.0`
+- SHA-256 контракта: `3417870e24504ebb954be9b4b79d60502cb06a23be85e564def468a4cb91601f`
 - пользовательские операции: `108/108`
 - лицензия: MIT
+
+## Оригиналы файлов в первом комментарии ВКонтакте
+
+Загрузите JPEG или PNG методом загрузки медиа. Укажите текстовое поле `preserve_original=true` в multipart-запросе, чтобы сохранить исходные байты и метаданные. При создании или редактировании черновика передайте до десяти ID через `first_comment_media_ids` в теле JSON. Поле `media_ids` относится к самой записи. Выберите цель ВКонтакте и при необходимости добавьте текст в `first_comment`. При редактировании пустой массив удаляет файлы комментария, отсутствие поля сохраняет их.
+
+В `CallOptions.ContentFactory` добавьте `new StringContent("true")` с именем `preserve_original`.
