@@ -11,10 +11,10 @@ $manifest = json_decode(
 $operations = $manifest['operations'] ?? [];
 $contractVersion = $manifest['contract_version'] ?? null;
 $contractHash = $manifest['contract_sha256'] ?? null;
-if (!is_array($operations) || count($operations) !== 108
-    || $contractVersion !== '1.6.0'
-    || $contractHash !== 'd3e44415ce57e5ac2155410eacabb6e37f3bb5cfb629c693664814d357265fad') {
-    throw new RuntimeException('The .NET generator requires the exact canonical 1.6.0/108-operation manifest.');
+if (!is_array($operations) || count($operations) !== 112
+    || $contractVersion !== '1.8.0'
+    || $contractHash !== '1d2bde0a12794f32a25a91a5654cd2b872caaba7418c87ec0caa59d4a15ff5a3') {
+    throw new RuntimeException('The .NET generator requires the exact canonical 1.8.0/112-operation manifest.');
 }
 
 $services = [
@@ -22,6 +22,7 @@ $services = [
     'Auth' => ['Auth', 'AuthService'],
     'Profile' => ['Profile', 'ProfileService'],
     'Sessions' => ['Sessions', 'SessionsService'],
+    'Agency' => ['Agency', 'AgencyService'],
     'Audit' => ['Audit', 'AuditService'],
     'Personal tokens' => ['PersonalTokens', 'PersonalTokensService'],
     'Preferences' => ['Preferences', 'PreferencesService'],
@@ -103,7 +104,7 @@ public static class OperationCatalog
 %s
         }.ToFrozenDictionary(StringComparer.Ordinal);
 
-    /// <summary>Gets all 108 public user operations by canonical operation ID.</summary>
+    /// <summary>Gets all 112 public user operations by canonical operation ID.</summary>
     public static IReadOnlyDictionary<string, ApiOperation> All => Operations;
 
     internal static ReadOnlyCollection<string> R(params string[] values) => Array.AsReadOnly(values);
@@ -513,7 +514,7 @@ $russianHeadings = [
     'Auth' => 'Аутентификация',
     'Profile' => 'Профиль',
     'Sessions' => 'Сессии',
-    'Audit' => 'Аудит',
+    'Agency' => 'Агентство', 'Audit' => 'Аудит',
     'Personal tokens' => 'Персональные токены',
     'Preferences' => 'Настройки',
     'Networks' => 'Социальные сети',
@@ -549,8 +550,8 @@ function apiReference(array $services, array $grouped, array $headings, bool $ru
         $russian ? '# Справочник API .NET SDK' : '# .NET SDK API reference',
         '',
         $russian
-            ? 'Все 108 пользовательские операции доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.'
-            : 'All 108 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.',
+            ? 'Все 112 пользовательские операции доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.'
+            : 'All 112 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.',
         '',
     ];
     foreach ($services as $tag => [$property]) {

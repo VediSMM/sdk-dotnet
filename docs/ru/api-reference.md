@@ -1,6 +1,6 @@
 # Справочник API .NET SDK
 
-Все 108 пользовательские операции доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.
+Все 112 пользовательские операции доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.
 
 ## Система
 
@@ -39,6 +39,14 @@
 | `sdk.Sessions.GetSessionAsync(options, cancellationToken)` | `GET` | `/sessions/{id}` | `profile:read` |
 | `sdk.Sessions.ListSessionsAsync(options, cancellationToken)` | `GET` | `/sessions` | `profile:read` |
 | `sdk.Sessions.RevokeSessionAsync(options, cancellationToken)` | `DELETE` | `/sessions/{id}` | `profile:write` |
+
+## Агентство
+
+| Метод SDK | HTTP | Путь | Права |
+| --- | --- | --- | --- |
+| `sdk.Agency.InviteAgencyClientAsync(options, cancellationToken)` | `POST` | `/agency/clients` | `agency:write` |
+| `sdk.Agency.ListAgencyClientsAsync(options, cancellationToken)` | `GET` | `/agency/clients` | `agency:read` |
+| `sdk.Agency.RevokeAgencyClientAsync(options, cancellationToken)` | `DELETE` | `/agency/clients/{id}` | `agency:write` |
 
 ## Аудит
 
@@ -89,6 +97,7 @@
 
 | Метод SDK | HTTP | Путь | Права |
 | --- | --- | --- | --- |
+| `sdk.Accounts.CheckCommentAttachmentCapabilitiesAsync(options, cancellationToken)` | `POST` | `/accounts/{id}/comment-attachment-capabilities` | `accounts:read` |
 | `sdk.Accounts.DisconnectAccountAsync(options, cancellationToken)` | `DELETE` | `/accounts/{id}` | `accounts:write` |
 | `sdk.Accounts.GetAccountAsync(options, cancellationToken)` | `GET` | `/accounts/{id}` | `accounts:read` |
 | `sdk.Accounts.ListAccountsAsync(options, cancellationToken)` | `GET` | `/accounts` | `accounts:read` |

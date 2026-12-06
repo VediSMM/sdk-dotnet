@@ -13,6 +13,16 @@ public sealed class AccountsService : ServiceBase
     {
     }
 
+    /// <summary>Calls the canonical <c>checkCommentAttachmentCapabilities</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("checkCommentAttachmentCapabilities")]
+    public Task<ApiResponse> CheckCommentAttachmentCapabilitiesAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("checkCommentAttachmentCapabilities", options, cancellationToken);
+
     /// <summary>Calls the canonical <c>disconnectAccount</c> operation.</summary>
     /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
     /// <param name="cancellationToken">Cooperative request cancellation.</param>
