@@ -7,7 +7,7 @@ using System.Collections.ObjectModel;
 
 namespace VediSMM;
 
-/// <summary>Canonical immutable user-operation catalog for API contract 1.5.0.</summary>
+/// <summary>Canonical immutable user-operation catalog for API contract 1.9.0.</summary>
 public static class OperationCatalog
 {
     private static readonly FrozenDictionary<string, ApiOperation> Operations =
