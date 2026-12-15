@@ -35,11 +35,12 @@ foreach ([
     'T:VediSMM.Services.TrackingLinksService',
     'T:VediSMM.Services.TrackingAnalyticsService',
     'T:VediSMM.TrackingSettings',
+    'T:VediSMM.VkPhotoLayout',
     'M:VediSMM.CallOptions.WithIdempotencyKey(System.String)',
     'M:VediSMM.CallOptions.WithIfMatch(System.String)',
 ] as $member) {
     if (!is_string($xml) || !str_contains($xml, $member)) {
-        fwrite(STDERR, sprintf("Missing public tracking artifact surface: %s\n", $member));
+        fwrite(STDERR, sprintf("Missing public artifact member: %s\n", $member));
         exit(1);
     }
 }

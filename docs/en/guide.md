@@ -126,3 +126,24 @@ Fetch calendar readiness for the next seven days to see affected posts and the r
 For CSV import, upload image files to private media first and supply a filename-to-media-ID map together with the CSV text. Inspect the preview rows and resolve blocking errors. To schedule the reviewed batch, submit the same input plus `preview_hash` and a fresh `Idempotency-Key`. A changed preview must be reviewed again. Save the key to replay the same submission after a network interruption.
 
 Use the account connection workflow for authorized reconnection. Once repaired, submit the exact skipped `target_id` to the recovery operation. Include the optional post `version` to detect a stale selection. To recover at a later time, provide a future RFC 3339 `scheduled_at`. Check the returned publication job before treating delivery as complete. See the [REST documentation](https://vedismm.ru/docs/api).
+
+## VK photo layout
+
+The optional string `vk_photo_layout` applies only to regular VK community posts containing 2–10 photos and no other media. Personal profiles, stories and other networks keep their own display rules. New posts default to `carousel`. Use `grid` for a grid.
+
+Send the field alongside `media_ids` in the JSON body for `POST /posts`, `PATCH /posts/{id}`, `POST /posts/constraints` or `POST /plugin-publications/drafts`. Omit it on PATCH to keep the previous choice. To switch back explicitly, use `VkPhotoLayout.Carousel`.
+
+Replace the sample account and photo IDs with your own to check constraints without creating a post.
+
+```csharp
+var body = new
+{
+    account_ids = new[] { 42 },
+    media_ids = new[] { 101, 102 },
+    vk_photo_layout = VkPhotoLayout.Grid,
+};
+ApiResponse result = await sdk.Posts.CheckPostConstraintsAsync(
+    new CallOptions { JsonBody = body }, cancellationToken);
+```
+
+In the API response, read `data.options.vk_photo_layout` for a post and `data.vk_photo_layout` for a plugin preflight. The preflight request uses the saved layout.

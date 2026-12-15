@@ -13,7 +13,7 @@
 До настройки доверенной публикации в NuGet соберите точный тег в локальный каталог пакетов:
 
 ```bash
-git clone --branch v0.5.0 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
+git clone --branch v0.6.0 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
 cd sdk-dotnet
 dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifacts
 ```
@@ -21,7 +21,7 @@ dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifa
 Подключите нативный пакет в своём проекте:
 
 ```bash
-dotnet add package VediSMM --version 0.5.0 --source ../sdk-dotnet/artifacts
+dotnet add package VediSMM --version 0.6.0 --source ../sdk-dotnet/artifacts
 ```
 
 ## Быстрый старт
@@ -78,10 +78,14 @@ Destination передаётся неизменённой строкой. Про
 
 ## Контракт
 
-- версия контракта API: `1.8.0`
-- SHA-256 контракта: `1d2bde0a12794f32a25a91a5654cd2b872caaba7418c87ec0caa59d4a15ff5a3`
+- версия контракта API: `1.9.0`
+- SHA-256 контракта: `a55c63465d4fbaa18432c188ee9d64e99e82217df4e209b05216a00f736afb85`
 - пользовательские операции: `112/112`
 - лицензия: MIT
+
+## Вид фотографий ВКонтакте
+
+Для обычной записи в сообществе ВКонтакте с 2–10 фотографиями без других медиа передайте `vk_photo_layout` на верхнем уровне JSON. Значение `VkPhotoLayout.Grid` задаёт сетку, `VkPhotoLayout.Carousel` — карусель. Для новых записей по умолчанию выбрана карусель. Пропуск поля в PATCH сохраняет прежний выбор. [Как проверить черновик без публикации](docs/ru/guide.md#вид-фотографий-вконтакте).
 
 ## Фото в первом комментарии ВКонтакте
 

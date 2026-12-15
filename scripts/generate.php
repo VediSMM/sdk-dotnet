@@ -12,9 +12,9 @@ $operations = $manifest['operations'] ?? [];
 $contractVersion = $manifest['contract_version'] ?? null;
 $contractHash = $manifest['contract_sha256'] ?? null;
 if (!is_array($operations) || count($operations) !== 112
-    || $contractVersion !== '1.8.0'
-    || $contractHash !== '1d2bde0a12794f32a25a91a5654cd2b872caaba7418c87ec0caa59d4a15ff5a3') {
-    throw new RuntimeException('The .NET generator requires the exact canonical 1.8.0/112-operation manifest.');
+    || $contractVersion !== '1.9.0'
+    || $contractHash !== 'a55c63465d4fbaa18432c188ee9d64e99e82217df4e209b05216a00f736afb85') {
+    throw new RuntimeException('The .NET generator requires the exact canonical 1.9.0/112-operation manifest.');
 }
 
 $services = [
@@ -95,7 +95,7 @@ using System.Collections.ObjectModel;
 
 namespace VediSMM;
 
-/// <summary>Canonical immutable user-operation catalog for API contract 1.5.0.</summary>
+/// <summary>Canonical immutable user-operation catalog for API contract %s.</summary>
 public static class OperationCatalog
 {
     private static readonly FrozenDictionary<string, ApiOperation> Operations =
@@ -110,7 +110,7 @@ public static class OperationCatalog
     internal static ReadOnlyCollection<string> R(params string[] values) => Array.AsReadOnly(values);
 }
 CS;
-$catalog = sprintf($catalog, implode("\n", $catalogEntries));
+$catalog = sprintf($catalog, $contractVersion, implode("\n", $catalogEntries));
 // Keep generated initializer calls compact and deterministic.
 $catalog = str_replace('R(', 'OperationCatalog.R(', $catalog);
 $catalog = str_replace('internal static ReadOnlyCollection<string> OperationCatalog.R', 'internal static ReadOnlyCollection<string> R', $catalog);

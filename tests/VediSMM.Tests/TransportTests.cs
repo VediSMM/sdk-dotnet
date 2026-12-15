@@ -23,6 +23,57 @@ public sealed class TransportTests
     private static readonly IReadOnlyList<int> PagerIds = Array.AsReadOnly(new[] { 1, 2 });
 
     [Fact]
+    public async Task VkPhotoLayoutIsOnlySentWhenRequested()
+    {
+        var requests = new List<RequestSnapshot>();
+        using var client = Client(async (message, cancellationToken) =>
+        {
+            requests.Add(await RequestSnapshot.CreateAsync(message, cancellationToken));
+            return message.RequestUri!.AbsolutePath switch
+            {
+                "/api/v1/posts" => Json(HttpStatusCode.Created, "{\"data\":{\"options\":{\"vk_photo_layout\":\"grid\"}}}"),
+                "/api/v1/plugin-publications/42/preflight" => Json(HttpStatusCode.OK, "{\"data\":{\"vk_photo_layout\":\"grid\"}}"),
+                _ => Json(HttpStatusCode.OK, "{}"),
+            };
+        }, new VediSmmClientOptions { AccessToken = "layout-token" });
+        using var sdk = new VediSmm(client);
+        CancellationToken token = TestContext.Current.CancellationToken;
+        var grid = new Dictionary<string, object?>
+        {
+            ["media_ids"] = new List<int> { 3, 4 },
+            ["vk_photo_layout"] = VkPhotoLayout.Grid,
+        };
+        ApiResponse created = await sdk.Posts.CreatePostDraftAsync(
+            CallOptions.WithIdempotencyKey("create-layout").WithJsonBody(grid), token);
+        Assert.Equal("grid", created.Data!.Value.GetProperty("options").GetProperty("vk_photo_layout").GetString());
+        await sdk.Posts.CheckPostConstraintsAsync(new CallOptions { JsonBody = grid }, token);
+        var draft = new Dictionary<string, object?>(grid)
+        {
+            ["project_id"] = "00000000-0000-4000-8000-000000000001",
+        };
+        await sdk.PluginPublications.CreatePluginPublicationDraftAsync(
+            CallOptions.WithIdempotencyKey("plugin-layout").WithJsonBody(draft), token);
+        ApiResponse preflight = await sdk.PluginPublications.PreflightPluginPublicationAsync(
+            new CallOptions().WithPath("id", 42).WithJsonBody(new { action = "publish" }), token);
+        Assert.Equal("grid", preflight.Data!.Value.GetProperty("vk_photo_layout").GetString());
+        await sdk.Posts.UpdatePostDraftAsync(CallOptions.WithIfMatch("\"1\"").WithPath("id", 42)
+            .WithJsonBody(new { vk_photo_layout = VkPhotoLayout.Carousel }), token);
+        await sdk.Posts.UpdatePostDraftAsync(CallOptions.WithIfMatch("\"2\"").WithPath("id", 42)
+            .WithJsonBody(new { content = "updated" }), token);
+
+        Assert.Equal(6, requests.Count);
+        foreach (RequestSnapshot request in requests.Take(3))
+        {
+            using JsonDocument json = JsonDocument.Parse(request.Body);
+            Assert.Equal("grid", json.RootElement.GetProperty("vk_photo_layout").GetString());
+        }
+
+        Assert.Equal("{\"action\":\"publish\"}", requests[3].Body);
+        Assert.Equal("{\"vk_photo_layout\":\"carousel\"}", requests[4].Body);
+        Assert.Equal("{\"content\":\"updated\"}", requests[5].Body);
+    }
+
+    [Fact]
     public async Task TrackingServicesSendCanonicalRequestsAndPreserveCallOptions()
     {
         var requests = new List<RequestSnapshot>();

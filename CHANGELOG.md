@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.0] - 2026-12-15
+
+- Added `VkPhotoLayout` for VK community posts with 2–10 photos. Choose `grid` or `carousel` and omit the field on PATCH to keep the saved layout.
+- Synchronized all 112 user operations with OpenAPI 1.9.0.
+
 ## [0.5.0] - 2026-12-07
 
 - Added agency client listing, invitation delivery and revocation.
