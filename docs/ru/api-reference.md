@@ -1,6 +1,6 @@
 # Справочник API .NET SDK
 
-Все 112 пользовательские операции доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.
+Все 117 пользовательских операций доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.
 
 ## Система
 
@@ -187,6 +187,16 @@
 | `sdk.Analytics.GetAnalyticsSummaryAsync(options, cancellationToken)` | `GET` | `/analytics/summary` | `analytics:read` |
 | `sdk.Analytics.GetAnalyticsTimeseriesAsync(options, cancellationToken)` | `GET` | `/analytics/timeseries` | `analytics:read` |
 | `sdk.Analytics.ListAnalyticsPostsAsync(options, cancellationToken)` | `GET` | `/analytics/posts` | `analytics:read` |
+| `sdk.Analytics.ListAnalyticsVkPostsAsync(options, cancellationToken)` | `GET` | `/analytics/vk-posts` | `analytics:read` |
+
+## Аналитика
+
+| Метод SDK | HTTP | Путь | Права |
+| --- | --- | --- | --- |
+| `sdk.Mobile.GetMobileActivityAsync(options, cancellationToken)` | `GET` | `/mobile/activity` | `analytics:read`, `tracking:read` |
+| `sdk.Mobile.GetMobileThreadAsync(options, cancellationToken)` | `GET` | `/mobile/comments/{id}` | `posts:read` |
+| `sdk.Mobile.ListMobileCommentsAsync(options, cancellationToken)` | `GET` | `/mobile/comments` | `posts:read` |
+| `sdk.Mobile.RespondMobileThreadAsync(options, cancellationToken)` | `POST` | `/mobile/comments/{id}` | `posts:publish`, `posts:read` |
 
 ## Вебхуки
 

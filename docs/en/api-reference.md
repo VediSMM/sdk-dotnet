@@ -1,6 +1,6 @@
 # .NET SDK API reference
 
-All 112 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.
+All 117 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.
 
 ## System
 
@@ -187,6 +187,16 @@ All 112 user operations are exposed as asynchronous `Task<ApiResponse>` methods.
 | `sdk.Analytics.GetAnalyticsSummaryAsync(options, cancellationToken)` | `GET` | `/analytics/summary` | `analytics:read` |
 | `sdk.Analytics.GetAnalyticsTimeseriesAsync(options, cancellationToken)` | `GET` | `/analytics/timeseries` | `analytics:read` |
 | `sdk.Analytics.ListAnalyticsPostsAsync(options, cancellationToken)` | `GET` | `/analytics/posts` | `analytics:read` |
+| `sdk.Analytics.ListAnalyticsVkPostsAsync(options, cancellationToken)` | `GET` | `/analytics/vk-posts` | `analytics:read` |
+
+## Mobile
+
+| SDK method | HTTP | Path | Scopes |
+| --- | --- | --- | --- |
+| `sdk.Mobile.GetMobileActivityAsync(options, cancellationToken)` | `GET` | `/mobile/activity` | `analytics:read`, `tracking:read` |
+| `sdk.Mobile.GetMobileThreadAsync(options, cancellationToken)` | `GET` | `/mobile/comments/{id}` | `posts:read` |
+| `sdk.Mobile.ListMobileCommentsAsync(options, cancellationToken)` | `GET` | `/mobile/comments` | `posts:read` |
+| `sdk.Mobile.RespondMobileThreadAsync(options, cancellationToken)` | `POST` | `/mobile/comments/{id}` | `posts:publish`, `posts:read` |
 
 ## Webhooks
 

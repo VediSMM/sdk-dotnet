@@ -109,7 +109,7 @@ Pass the exact raw request bytes, timestamp header, and `v1=` signature to `Webh
 
 ## Complete API
 
-See the [API reference](api-reference.md) for every one of the 112 user operations and its required scopes.
+See the [API reference](api-reference.md) for every one of the 117 user operations and its required scopes.
 
 
 ## Calendar readiness, CSV import, and publishing recovery
@@ -147,3 +147,13 @@ ApiResponse result = await sdk.Posts.CheckPostConstraintsAsync(
 ```
 
 In the API response, read `data.options.vk_photo_layout` for a post and `data.vk_photo_layout` for a plugin preflight. The preflight request uses the saved layout.
+
+## Share a VK community post to stories
+
+Send `{"account_ids":[42],"content":"News","vk_story":true}` to `POST /posts/constraints` before creating a draft. Replace 42 with a connected VK community account ID. The same optional top-level boolean works for creating or updating a post and for plugin drafts. It defaults to false. On PATCH, omit it to preserve the choice or send false to clear it. Review `options.vk_story` on a post and `vk_story` in preflight before confirming.
+
+After each successful community wall post, a separate story links to that post. It uses the first photo or MP4 attachment, or a text card if there is no media. This includes scheduled posts. Check the story separately if it fails. Do not republish the wall post. Personal pages and standalone stories are excluded.
+
+Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected networks. Omit the first comment there. For a VK carousel, `vk_photo_crops` takes one rectangle per selected photo, for example `[{"media_id":31,"x":0,"y":0,"width":10000,"height":8000}]`. Coordinates start at the top left, in ten-thousandths of each original dimension. Send [] on PATCH to reset either list.
+
+[All 117 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
