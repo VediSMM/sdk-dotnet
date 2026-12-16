@@ -62,4 +62,14 @@ public sealed class AnalyticsService : ServiceBase
         CallOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync("listAnalyticsPosts", options, cancellationToken);
+
+    /// <summary>Calls the canonical <c>listAnalyticsVkPosts</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("listAnalyticsVkPosts")]
+    public Task<ApiResponse> ListAnalyticsVkPostsAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("listAnalyticsVkPosts", options, cancellationToken);
 }

@@ -1,6 +1,6 @@
 # VediSMM .NET SDK
 
-Native .NET 8+ client for all 112 operations of the VediSMM public user API v1. It provides a reusable secure HTTP transport, `Task`/`CancellationToken`, typed exceptions, cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
+Native .NET 8+ client for all 117 operations of the VediSMM public user API v1. It provides a reusable secure HTTP transport, `Task`/`CancellationToken`, typed exceptions, cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
 
 [Русская документация](README.ru.md) · [English guide](docs/en/guide.md) · [API reference](docs/en/api-reference.md) · [VediSMM API docs](https://vedismm.ru/docs/api)
 
@@ -13,7 +13,7 @@ Native .NET 8+ client for all 112 operations of the VediSMM public user API v1. 
 Until NuGet trusted publishing is configured, build the exact immutable source tag into a local package directory:
 
 ```bash
-git clone --branch v0.6.0 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
+git clone --branch v0.7.0 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
 cd sdk-dotnet
 dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifacts
 ```
@@ -21,7 +21,7 @@ dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifa
 Then add the native package to a consumer project:
 
 ```bash
-dotnet add package VediSMM --version 0.6.0 --source ../sdk-dotnet/artifacts
+dotnet add package VediSMM --version 0.7.0 --source ../sdk-dotnet/artifacts
 ```
 
 ## Quick start
@@ -78,9 +78,9 @@ See the [guide](docs/en/guide.md) for tracking settings, analytics, authenticati
 
 ## Contract
 
-- API contract: `1.9.0`
-- Contract SHA-256: `a55c63465d4fbaa18432c188ee9d64e99e82217df4e209b05216a00f736afb85`
-- User operations: `112/112`
+- API contract: `1.12.0`
+- Contract SHA-256: `e69c628b1ed234a197bb16e8bbb288f37734e7b692c4ddc8f86659e23f3db335`
+- User operations: `117/117`
 - License: MIT
 
 ## VK photo layout
@@ -98,3 +98,13 @@ In `CallOptions.ContentFactory`, add `new StringContent("true")` under the name 
 ## Agency clients
 
 The agency service exposes `listAgencyClients`, `inviteAgencyClient` and `revokeAgencyClient` using `agency:read` / `agency:write`. Clients confirm invitations in the web dashboard.
+
+## Share a VK community post to stories
+
+Send `{"account_ids":[42],"content":"News","vk_story":true}` to `POST /posts/constraints` before creating a draft. Replace 42 with a connected VK community account ID. The same optional top-level boolean works for creating or updating a post and for plugin drafts. It defaults to false. On PATCH, omit it to preserve the choice or send false to clear it. Review `options.vk_story` on a post and `vk_story` in preflight before confirming.
+
+After each successful community wall post, a separate story links to that post. It uses the first photo or MP4 attachment, or a text card if there is no media. This includes scheduled posts. Check the story separately if it fails. Do not republish the wall post. Personal pages and standalone stories are excluded.
+
+Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected networks. Omit the first comment there. For a VK carousel, `vk_photo_crops` takes one rectangle per selected photo, for example `[{"media_id":31,"x":0,"y":0,"width":10000,"height":8000}]`. Coordinates start at the top left, in ten-thousandths of each original dimension. Send [] on PATCH to reset either list.
+
+[All 117 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.

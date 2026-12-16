@@ -7,7 +7,7 @@ using System.Collections.ObjectModel;
 
 namespace VediSMM;
 
-/// <summary>Canonical immutable user-operation catalog for API contract 1.9.0.</summary>
+/// <summary>Canonical immutable user-operation catalog for API contract 1.12.0.</summary>
 public static class OperationCatalog
 {
     private static readonly FrozenDictionary<string, ApiOperation> Operations =
@@ -52,6 +52,8 @@ public static class OperationCatalog
             ["getMe"] = new("getMe", "GET", "/me", true, OperationCatalog.R("profile:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["getMedia"] = new("getMedia", "GET", "/media/{id}", true, OperationCatalog.R("media:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["getMediaContent"] = new("getMediaContent", "GET", "/media/{id}/content", true, OperationCatalog.R("media:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "binary_response")),
+            ["getMobileActivity"] = new("getMobileActivity", "GET", "/mobile/activity", true, OperationCatalog.R("analytics:read", "tracking:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
+            ["getMobileThread"] = new("getMobileThread", "GET", "/mobile/comments/{id}", true, OperationCatalog.R("posts:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["getNetwork"] = new("getNetwork", "GET", "/networks/{key}", true, OperationCatalog.R("networks:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["getOpenApi"] = new("getOpenApi", "GET", "/openapi.json", false, OperationCatalog.R(), OperationCatalog.R(), OperationCatalog.R()),
             ["getPersonalToken"] = new("getPersonalToken", "GET", "/personal-tokens/{id}", true, OperationCatalog.R("profile:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
@@ -71,11 +73,13 @@ public static class OperationCatalog
             ["listAccounts"] = new("listAccounts", "GET", "/accounts", true, OperationCatalog.R("accounts:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
             ["listAgencyClients"] = new("listAgencyClients", "GET", "/agency/clients", true, OperationCatalog.R("agency:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["listAnalyticsPosts"] = new("listAnalyticsPosts", "GET", "/analytics/posts", true, OperationCatalog.R("analytics:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
+            ["listAnalyticsVkPosts"] = new("listAnalyticsVkPosts", "GET", "/analytics/vk-posts", true, OperationCatalog.R("analytics:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
             ["listAuditEvents"] = new("listAuditEvents", "GET", "/audit-events", true, OperationCatalog.R("profile:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
             ["listCalendarEvents"] = new("listCalendarEvents", "GET", "/calendar", true, OperationCatalog.R("calendar:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
             ["listContentTemplates"] = new("listContentTemplates", "GET", "/me/templates", true, OperationCatalog.R("profile:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
             ["listGroups"] = new("listGroups", "GET", "/groups", true, OperationCatalog.R("groups:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
             ["listMedia"] = new("listMedia", "GET", "/media", true, OperationCatalog.R("media:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
+            ["listMobileComments"] = new("listMobileComments", "GET", "/mobile/comments", true, OperationCatalog.R("posts:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
             ["listNetworks"] = new("listNetworks", "GET", "/networks", true, OperationCatalog.R("networks:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["listPersonalTokens"] = new("listPersonalTokens", "GET", "/personal-tokens", true, OperationCatalog.R("profile:read"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
             ["listPosts"] = new("listPosts", "GET", "/posts", true, OperationCatalog.R("posts:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination")),
@@ -103,6 +107,7 @@ public static class OperationCatalog
             ["replaceSignatures"] = new("replaceSignatures", "PUT", "/me/signatures", true, OperationCatalog.R("profile:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated")),
             ["resendVerification"] = new("resendVerification", "POST", "/auth/email/resend", false, OperationCatalog.R(), OperationCatalog.R("application/json"), OperationCatalog.R("async_job", "service_unavailable")),
             ["resetPassword"] = new("resetPassword", "POST", "/auth/reset-password", false, OperationCatalog.R(), OperationCatalog.R("application/json"), OperationCatalog.R("service_unavailable")),
+            ["respondMobileThread"] = new("respondMobileThread", "POST", "/mobile/comments/{id}", true, OperationCatalog.R("posts:publish", "posts:read"), OperationCatalog.R("application/json"), OperationCatalog.R("async_job", "authenticated", "idempotency_key")),
             ["retryPostTargets"] = new("retryPostTargets", "POST", "/posts/{id}/retry", true, OperationCatalog.R("posts:publish"), OperationCatalog.R("application/json"), OperationCatalog.R("async_job", "authenticated", "idempotency_key")),
             ["retryWebhookDelivery"] = new("retryWebhookDelivery", "POST", "/webhooks/{webhook_id}/deliveries/{delivery_id}/retry", true, OperationCatalog.R("webhooks:write"), OperationCatalog.R("application/json"), OperationCatalog.R("async_job", "authenticated", "idempotency_key")),
             ["revokeAgencyClient"] = new("revokeAgencyClient", "DELETE", "/agency/clients/{id}", true, OperationCatalog.R("agency:write"), OperationCatalog.R(), OperationCatalog.R("authenticated")),
@@ -127,7 +132,7 @@ public static class OperationCatalog
             ["verifyEmail"] = new("verifyEmail", "POST", "/auth/email/verify", false, OperationCatalog.R(), OperationCatalog.R("application/json"), OperationCatalog.R("service_unavailable")),
         }.ToFrozenDictionary(StringComparer.Ordinal);
 
-    /// <summary>Gets all 112 public user operations by canonical operation ID.</summary>
+    /// <summary>Gets all 117 public user operations by canonical operation ID.</summary>
     public static IReadOnlyDictionary<string, ApiOperation> All => Operations;
 
     internal static ReadOnlyCollection<string> R(params string[] values) => Array.AsReadOnly(values);

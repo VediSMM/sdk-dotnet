@@ -33,6 +33,7 @@ public sealed class VediSmm : IDisposable
             ["Projects"] = typeof(ProjectsService),
             ["PluginPublications"] = typeof(PluginPublicationsService),
             ["Analytics"] = typeof(AnalyticsService),
+            ["Mobile"] = typeof(MobileService),
             ["Webhooks"] = typeof(WebhooksService),
             ["TrackingLinks"] = typeof(TrackingLinksService),
             ["TrackingAnalytics"] = typeof(TrackingAnalyticsService),
@@ -81,6 +82,7 @@ public sealed class VediSmm : IDisposable
         Projects = new ProjectsService(Client);
         PluginPublications = new PluginPublicationsService(Client);
         Analytics = new AnalyticsService(Client);
+        Mobile = new MobileService(Client);
         Webhooks = new WebhooksService(Client);
         TrackingLinks = new TrackingLinksService(Client);
         TrackingAnalytics = new TrackingAnalyticsService(Client);
@@ -145,6 +147,9 @@ public sealed class VediSmm : IDisposable
 
     /// <summary>Gets the Analytics service.</summary>
     public AnalyticsService Analytics { get; }
+
+    /// <summary>Gets the Mobile service.</summary>
+    public MobileService Mobile { get; }
 
     /// <summary>Gets the Webhooks service.</summary>
     public WebhooksService Webhooks { get; }
