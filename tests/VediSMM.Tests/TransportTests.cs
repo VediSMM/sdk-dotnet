@@ -43,6 +43,7 @@ public sealed class TransportTests
             ["media_ids"] = new List<int> { 3, 4 },
             ["vk_photo_layout"] = VkPhotoLayout.Grid,
             ["vk_story"] = true,
+            ["vk_message_button"] = true,
         };
         ApiResponse created = await sdk.Posts.CreatePostDraftAsync(
             CallOptions.WithIdempotencyKey("create-layout").WithJsonBody(grid), token);
@@ -67,6 +68,7 @@ public sealed class TransportTests
         {
             using JsonDocument json = JsonDocument.Parse(request.Body);
             Assert.True(json.RootElement.GetProperty("vk_story").GetBoolean());
+            Assert.True(json.RootElement.GetProperty("vk_message_button").GetBoolean());
             Assert.Equal("grid", json.RootElement.GetProperty("vk_photo_layout").GetString());
         }
 
