@@ -23,6 +23,16 @@ public sealed class AnalyticsService : ServiceBase
         CancellationToken cancellationToken = default) =>
         CallAsync("getAnalyticsAudience", options, cancellationToken);
 
+    /// <summary>Calls the canonical <c>getAnalyticsAudienceReport</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("getAnalyticsAudienceReport")]
+    public Task<ApiResponse> GetAnalyticsAudienceReportAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("getAnalyticsAudienceReport", options, cancellationToken);
+
     /// <summary>Calls the canonical <c>getAnalyticsNetworks</c> operation.</summary>
     /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
     /// <param name="cancellationToken">Cooperative request cancellation.</param>
