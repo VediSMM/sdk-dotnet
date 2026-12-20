@@ -1,6 +1,6 @@
 # VediSMM .NET SDK
 
-Native .NET 8+ client for all 118 operations of the VediSMM public user API v1. It provides a reusable secure HTTP transport, `Task`/`CancellationToken`, typed exceptions, cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
+Native .NET 8+ client for all 119 operations of the VediSMM public user API v1. It provides a reusable secure HTTP transport, `Task`/`CancellationToken`, typed exceptions, cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
 
 [Русская документация](README.ru.md) · [English guide](docs/en/guide.md) · [API reference](docs/en/api-reference.md) · [VediSMM API docs](https://vedismm.ru/docs/api)
 
@@ -78,9 +78,9 @@ See the [guide](docs/en/guide.md) for tracking settings, analytics, authenticati
 
 ## Contract
 
-- API contract: `1.16.0`
-- Contract SHA-256: `055b1d0b9f4b8614c582684f49efd04224c3d51b30857bd6077a79980d4724fc`
-- User operations: `118/118`
+- API contract: `1.17.0`
+- Contract SHA-256: `12bb6045add55a9cd3fc667c88ab9b6b35ed515f898fb8a56d218ee23ded9724`
+- User operations: `119/119`
 - License: MIT
 
 ## VK photo layout
@@ -107,7 +107,7 @@ After each successful community wall post, a separate story links to that post. 
 
 Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected networks. Omit the first comment there. For a VK carousel, `vk_photo_crops` takes one rectangle per selected photo, for example `[{"media_id":31,"x":0,"y":0,"width":10000,"height":8000}]`. Coordinates start at the top left, in ten-thousandths of each original dimension. Send [] on PATCH to reset either list.
 
-[All 118 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
+[All 119 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
 
 ## VK community message button
 
@@ -116,3 +116,5 @@ Send `"vk_message_button": true` at the top level of a constraint check or draft
 ## Audience report
 
 Use `GetAnalyticsAudienceReportAsync` under analytics with `analytics:read`. Example request `GET /api/v1/analytics/audience-report?days=30&limit=20&page=1`. Optionally filter by `network` and `account_id`. Read today's UTC totals from `data.overview` and `groups`, latest account readings from `rows` and 7, 30 or 90 days of history including both boundaries from `series`. While `has_more` is true, increment `page` for more accounts. Never sum page summaries. `null` means unavailable. Changes over 1, 7 and 30 days compare objects measured on both dates.
+
+Use `/analytics/audience-report` for integrations. The `/mobile/audience` endpoint requires a mobile app session.

@@ -23,6 +23,16 @@ public sealed class MobileService : ServiceBase
         CancellationToken cancellationToken = default) =>
         CallAsync("getMobileActivity", options, cancellationToken);
 
+    /// <summary>Calls the canonical <c>getMobileAudience</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("getMobileAudience")]
+    public Task<ApiResponse> GetMobileAudienceAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("getMobileAudience", options, cancellationToken);
+
     /// <summary>Calls the canonical <c>getMobileThread</c> operation.</summary>
     /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
     /// <param name="cancellationToken">Cooperative request cancellation.</param>

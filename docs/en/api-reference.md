@@ -1,6 +1,6 @@
 # .NET SDK API reference
 
-All 118 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.
+All 119 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.
 
 ## System
 
@@ -195,6 +195,7 @@ All 118 user operations are exposed as asynchronous `Task<ApiResponse>` methods.
 | SDK method | HTTP | Path | Scopes |
 | --- | --- | --- | --- |
 | `sdk.Mobile.GetMobileActivityAsync(options, cancellationToken)` | `GET` | `/mobile/activity` | `analytics:read`, `tracking:read` |
+| `sdk.Mobile.GetMobileAudienceAsync(options, cancellationToken)` | `GET` | `/mobile/audience` | `analytics:read` |
 | `sdk.Mobile.GetMobileThreadAsync(options, cancellationToken)` | `GET` | `/mobile/comments/{id}` | `posts:read` |
 | `sdk.Mobile.ListMobileCommentsAsync(options, cancellationToken)` | `GET` | `/mobile/comments` | `posts:read` |
 | `sdk.Mobile.RespondMobileThreadAsync(options, cancellationToken)` | `POST` | `/mobile/comments/{id}` | `posts:publish`, `posts:read` |
