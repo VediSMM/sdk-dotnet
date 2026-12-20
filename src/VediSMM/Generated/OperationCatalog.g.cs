@@ -7,7 +7,7 @@ using System.Collections.ObjectModel;
 
 namespace VediSMM;
 
-/// <summary>Canonical immutable user-operation catalog for API contract 1.16.0.</summary>
+/// <summary>Canonical immutable user-operation catalog for API contract 1.17.0.</summary>
 public static class OperationCatalog
 {
     private static readonly FrozenDictionary<string, ApiOperation> Operations =
@@ -54,6 +54,7 @@ public static class OperationCatalog
             ["getMedia"] = new("getMedia", "GET", "/media/{id}", true, OperationCatalog.R("media:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["getMediaContent"] = new("getMediaContent", "GET", "/media/{id}/content", true, OperationCatalog.R("media:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "binary_response", "service_unavailable")),
             ["getMobileActivity"] = new("getMobileActivity", "GET", "/mobile/activity", true, OperationCatalog.R("analytics:read", "tracking:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
+            ["getMobileAudience"] = new("getMobileAudience", "GET", "/mobile/audience", true, OperationCatalog.R("analytics:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["getMobileThread"] = new("getMobileThread", "GET", "/mobile/comments/{id}", true, OperationCatalog.R("posts:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["getNetwork"] = new("getNetwork", "GET", "/networks/{key}", true, OperationCatalog.R("networks:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["getOpenApi"] = new("getOpenApi", "GET", "/openapi.json", false, OperationCatalog.R(), OperationCatalog.R(), OperationCatalog.R()),
@@ -133,7 +134,7 @@ public static class OperationCatalog
             ["verifyEmail"] = new("verifyEmail", "POST", "/auth/email/verify", false, OperationCatalog.R(), OperationCatalog.R("application/json"), OperationCatalog.R("service_unavailable")),
         }.ToFrozenDictionary(StringComparer.Ordinal);
 
-    /// <summary>Gets all 118 public user operations by canonical operation ID.</summary>
+    /// <summary>Gets all 119 public user operations by canonical operation ID.</summary>
     public static IReadOnlyDictionary<string, ApiOperation> All => Operations;
 
     internal static ReadOnlyCollection<string> R(params string[] values) => Array.AsReadOnly(values);

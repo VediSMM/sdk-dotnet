@@ -11,10 +11,10 @@ $manifest = json_decode(
 $operations = $manifest['operations'] ?? [];
 $contractVersion = $manifest['contract_version'] ?? null;
 $contractHash = $manifest['contract_sha256'] ?? null;
-if (!is_array($operations) || count($operations) !== 118
-    || $contractVersion !== '1.16.0'
-    || $contractHash !== '055b1d0b9f4b8614c582684f49efd04224c3d51b30857bd6077a79980d4724fc') {
-    throw new RuntimeException('The .NET generator requires the exact canonical 1.16.0/118-operation manifest.');
+if (!is_array($operations) || count($operations) !== 119
+    || $contractVersion !== '1.17.0'
+    || $contractHash !== '12bb6045add55a9cd3fc667c88ab9b6b35ed515f898fb8a56d218ee23ded9724') {
+    throw new RuntimeException('The .NET generator requires the exact canonical 1.17.0/119-operation manifest.');
 }
 
 $services = [
@@ -105,7 +105,7 @@ public static class OperationCatalog
 %s
         }.ToFrozenDictionary(StringComparer.Ordinal);
 
-    /// <summary>Gets all 118 public user operations by canonical operation ID.</summary>
+    /// <summary>Gets all 119 public user operations by canonical operation ID.</summary>
     public static IReadOnlyDictionary<string, ApiOperation> All => Operations;
 
     internal static ReadOnlyCollection<string> R(params string[] values) => Array.AsReadOnly(values);
@@ -552,8 +552,8 @@ function apiReference(array $services, array $grouped, array $headings, bool $ru
         $russian ? '# Справочник API .NET SDK' : '# .NET SDK API reference',
         '',
         $russian
-            ? 'Все 118 пользовательских операций доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.'
-            : 'All 118 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.',
+            ? 'Все 119 пользовательских операций доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.'
+            : 'All 119 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.',
         '',
     ];
     foreach ($services as $tag => [$property]) {
