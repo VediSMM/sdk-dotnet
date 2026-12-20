@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.9.0] - 2026-12-20
+
+- Add GetAnalyticsAudienceReportAsync for per-network and per-account audience totals, changes and history (analytics:read, OpenAPI 1.16.0).
+
 ## [0.8.0] - 2026-12-17
 
 - Support the opt-in VK community message button via `vk_message_button` in OpenAPI 1.13.0.

@@ -1,6 +1,6 @@
 # Справочник API .NET SDK
 
-Все 117 пользовательских операций доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.
+Все 118 пользовательских операций доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.
 
 ## Система
 
@@ -183,6 +183,7 @@
 | Метод SDK | HTTP | Путь | Права |
 | --- | --- | --- | --- |
 | `sdk.Analytics.GetAnalyticsAudienceAsync(options, cancellationToken)` | `GET` | `/analytics/audience` | `analytics:read` |
+| `sdk.Analytics.GetAnalyticsAudienceReportAsync(options, cancellationToken)` | `GET` | `/analytics/audience-report` | `analytics:read` |
 | `sdk.Analytics.GetAnalyticsNetworksAsync(options, cancellationToken)` | `GET` | `/analytics/networks` | `analytics:read` |
 | `sdk.Analytics.GetAnalyticsSummaryAsync(options, cancellationToken)` | `GET` | `/analytics/summary` | `analytics:read` |
 | `sdk.Analytics.GetAnalyticsTimeseriesAsync(options, cancellationToken)` | `GET` | `/analytics/timeseries` | `analytics:read` |

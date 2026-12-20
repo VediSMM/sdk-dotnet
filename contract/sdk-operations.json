@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "contract_version": "1.13.0",
-  "contract_sha256": "d9a35f79a469753c7a9f65a317bbde1b68a4254c642db2172e92f4827615d382",
-  "operation_count": 117,
+  "contract_version": "1.16.0",
+  "contract_sha256": "055b1d0b9f4b8614c582684f49efd04224c3d51b30857bd6077a79980d4724fc",
+  "operation_count": 118,
   "operations": [
     {
       "operation_id": "archiveProject",
@@ -22,11 +22,14 @@
         "409",
         "412",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -51,6 +54,7 @@
         "415",
         "422",
         "428",
+        "429",
         "500",
         "503"
       ],
@@ -84,11 +88,14 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "etag_response"
+        "etag_response",
+        "service_unavailable"
       ]
     },
     {
@@ -107,10 +114,13 @@
         "403",
         "404",
         "409",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -133,10 +143,13 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -156,10 +169,13 @@
         "403",
         "404",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -182,10 +198,13 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -210,11 +229,14 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -239,11 +261,14 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -267,11 +292,14 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "etag_response"
+        "etag_response",
+        "service_unavailable"
       ]
     },
     {
@@ -294,11 +322,14 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "etag_response"
+        "etag_response",
+        "service_unavailable"
       ]
     },
     {
@@ -322,10 +353,13 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -350,12 +384,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -379,12 +416,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -409,11 +449,14 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "etag_response"
+        "etag_response",
+        "service_unavailable"
       ]
     },
     {
@@ -437,6 +480,7 @@
         "413",
         "415",
         "422",
+        "429",
         "500",
         "503"
       ],
@@ -468,12 +512,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -493,11 +540,14 @@
         "404",
         "412",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -518,11 +568,14 @@
         "409",
         "412",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -546,12 +599,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "async_job",
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -570,10 +626,13 @@
         "403",
         "404",
         "409",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -594,11 +653,14 @@
         "409",
         "412",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -623,12 +685,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "async_job",
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -648,11 +713,14 @@
         "404",
         "412",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -677,6 +745,7 @@
         "415",
         "422",
         "428",
+        "429",
         "500",
         "503"
       ],
@@ -703,10 +772,13 @@
         "403",
         "404",
         "409",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -749,10 +821,13 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -770,10 +845,13 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -791,10 +869,37 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
+      ]
+    },
+    {
+      "operation_id": "getAnalyticsAudienceReport",
+      "method": "get",
+      "path": "/analytics/audience-report",
+      "tag": "Analytics",
+      "authenticated": true,
+      "scopes": [
+        "analytics:read"
+      ],
+      "request_content_types": [],
+      "response_statuses": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "429",
+        "500",
+        "503"
+      ],
+      "capabilities": [
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -812,10 +917,13 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -833,10 +941,13 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -854,10 +965,13 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -876,10 +990,13 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -897,11 +1014,14 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "etag_response"
+        "etag_response",
+        "service_unavailable"
       ]
     },
     {
@@ -919,11 +1039,14 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "etag_response"
+        "etag_response",
+        "service_unavailable"
       ]
     },
     {
@@ -940,10 +1063,13 @@
         "200",
         "401",
         "403",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -961,10 +1087,13 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -982,11 +1111,14 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "binary_response"
+        "binary_response",
+        "service_unavailable"
       ]
     },
     {
@@ -1007,10 +1139,12 @@
         "404",
         "422",
         "429",
-        "500"
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1030,10 +1164,12 @@
         "404",
         "422",
         "429",
-        "500"
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1052,10 +1188,13 @@
         "403",
         "404",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1087,10 +1226,13 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1108,11 +1250,14 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "etag_response"
+        "etag_response",
+        "service_unavailable"
       ]
     },
     {
@@ -1130,11 +1275,14 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "etag_response"
+        "etag_response",
+        "service_unavailable"
       ]
     },
     {
@@ -1152,10 +1300,13 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1173,10 +1324,13 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1193,10 +1347,13 @@
         "200",
         "401",
         "403",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1232,6 +1389,7 @@
         "401",
         "403",
         "422",
+        "429",
         "500",
         "503"
       ],
@@ -1255,6 +1413,7 @@
         "401",
         "403",
         "422",
+        "429",
         "500",
         "503"
       ],
@@ -1278,6 +1437,7 @@
         "401",
         "403",
         "422",
+        "429",
         "500",
         "503"
       ],
@@ -1301,6 +1461,7 @@
         "401",
         "403",
         "404",
+        "429",
         "500",
         "503"
       ],
@@ -1325,11 +1486,14 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "etag_response"
+        "etag_response",
+        "service_unavailable"
       ]
     },
     {
@@ -1347,10 +1511,13 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1375,11 +1542,13 @@
         "415",
         "422",
         "429",
-        "500"
+        "500",
+        "503"
       ],
       "capabilities": [
         "async_job",
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1398,11 +1567,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1420,10 +1592,13 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1442,11 +1617,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1465,11 +1643,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1488,11 +1669,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1511,11 +1695,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1534,11 +1721,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1557,11 +1747,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1580,11 +1773,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1604,11 +1800,13 @@
         "404",
         "422",
         "429",
-        "500"
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1626,10 +1824,13 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1646,10 +1847,13 @@
         "200",
         "401",
         "403",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1668,11 +1872,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1691,11 +1898,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1714,11 +1924,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1735,10 +1948,13 @@
         "200",
         "401",
         "403",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1757,6 +1973,7 @@
         "401",
         "403",
         "422",
+        "429",
         "500",
         "503"
       ],
@@ -1782,6 +1999,7 @@
         "401",
         "403",
         "422",
+        "429",
         "500",
         "503"
       ],
@@ -1807,6 +2025,7 @@
         "401",
         "403",
         "422",
+        "429",
         "500",
         "503"
       ],
@@ -1832,6 +2051,7 @@
         "401",
         "403",
         "422",
+        "429",
         "500",
         "503"
       ],
@@ -1858,11 +2078,14 @@
         "403",
         "404",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1881,11 +2104,14 @@
         "401",
         "403",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "cursor_pagination"
+        "cursor_pagination",
+        "service_unavailable"
       ]
     },
     {
@@ -1927,10 +2153,13 @@
         "204",
         "401",
         "403",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1947,10 +2176,13 @@
         "204",
         "401",
         "403",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -1989,10 +2221,13 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -2015,10 +2250,13 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -2044,12 +2282,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "async_job",
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -2075,12 +2316,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "async_job",
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -2106,12 +2350,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "async_job",
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -2187,12 +2434,15 @@
         "415",
         "422",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -2215,10 +2465,13 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -2295,12 +2548,14 @@
         "415",
         "422",
         "429",
-        "500"
+        "500",
+        "503"
       ],
       "capabilities": [
         "async_job",
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -2325,12 +2580,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "async_job",
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -2355,12 +2613,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "async_job",
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -2379,10 +2640,13 @@
         "403",
         "404",
         "409",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -2400,10 +2664,13 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -2421,10 +2688,13 @@
         "401",
         "403",
         "404",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -2443,10 +2713,13 @@
         "403",
         "404",
         "409",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -2471,12 +2744,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -2502,12 +2778,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -2534,12 +2813,15 @@
         "415",
         "422",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -2564,12 +2846,15 @@
         "413",
         "415",
         "422",
+        "429",
         "500",
-        "502"
+        "502",
+        "503"
       ],
       "capabilities": [
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -2594,12 +2879,15 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "async_job",
         "authenticated",
-        "idempotency_key"
+        "idempotency_key",
+        "service_unavailable"
       ]
     },
     {
@@ -2620,12 +2908,15 @@
         "409",
         "412",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -2651,12 +2942,15 @@
         "415",
         "422",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -2682,12 +2976,15 @@
         "415",
         "422",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -2710,10 +3007,13 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -2738,10 +3038,13 @@
         "413",
         "415",
         "422",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {
@@ -2768,12 +3071,15 @@
         "415",
         "422",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -2800,12 +3106,15 @@
         "415",
         "422",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -2832,12 +3141,15 @@
         "415",
         "422",
         "428",
-        "500"
+        "429",
+        "500",
+        "503"
       ],
       "capabilities": [
         "authenticated",
         "etag_response",
-        "optimistic_concurrency"
+        "optimistic_concurrency",
+        "service_unavailable"
       ]
     },
     {
@@ -2886,11 +3198,14 @@
         "403",
         "404",
         "422",
+        "429",
         "500",
-        "502"
+        "502",
+        "503"
       ],
       "capabilities": [
-        "authenticated"
+        "authenticated",
+        "service_unavailable"
       ]
     },
     {

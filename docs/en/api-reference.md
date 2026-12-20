@@ -1,6 +1,6 @@
 # .NET SDK API reference
 
-All 117 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.
+All 118 user operations are exposed as asynchronous `Task<ApiResponse>` methods. Pass `CallOptions` and a `CancellationToken`; administrative methods are intentionally absent.
 
 ## System
 
@@ -183,6 +183,7 @@ All 117 user operations are exposed as asynchronous `Task<ApiResponse>` methods.
 | SDK method | HTTP | Path | Scopes |
 | --- | --- | --- | --- |
 | `sdk.Analytics.GetAnalyticsAudienceAsync(options, cancellationToken)` | `GET` | `/analytics/audience` | `analytics:read` |
+| `sdk.Analytics.GetAnalyticsAudienceReportAsync(options, cancellationToken)` | `GET` | `/analytics/audience-report` | `analytics:read` |
 | `sdk.Analytics.GetAnalyticsNetworksAsync(options, cancellationToken)` | `GET` | `/analytics/networks` | `analytics:read` |
 | `sdk.Analytics.GetAnalyticsSummaryAsync(options, cancellationToken)` | `GET` | `/analytics/summary` | `analytics:read` |
 | `sdk.Analytics.GetAnalyticsTimeseriesAsync(options, cancellationToken)` | `GET` | `/analytics/timeseries` | `analytics:read` |
