@@ -13,7 +13,7 @@ Native .NET 8+ client for all 119 operations of the VediSMM public user API v1. 
 Until NuGet trusted publishing is configured, build the exact immutable source tag into a local package directory:
 
 ```bash
-git clone --branch v0.9.1 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
+git clone --branch v0.10.0 --depth 1 https://github.com/VediSMM/sdk-dotnet.git
 cd sdk-dotnet
 dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifacts
 ```
@@ -21,7 +21,7 @@ dotnet pack src/VediSMM/VediSMM.csproj --configuration Release --output ./artifa
 Then add the native package to a consumer project:
 
 ```bash
-dotnet add package VediSMM --version 0.9.1 --source ../sdk-dotnet/artifacts
+dotnet add package VediSMM --version 0.10.0 --source ../sdk-dotnet/artifacts
 ```
 
 ## Quick start
@@ -78,8 +78,8 @@ See the [guide](docs/en/guide.md) for tracking settings, analytics, authenticati
 
 ## Contract
 
-- API contract: `1.17.1`
-- Contract SHA-256: `563557bece567db0b9e0d254ea2d4670b7ac2d4efebf314d21d4dd4c3d048aac`
+- API contract: `1.18.0`
+- Contract SHA-256: `75931a4ec965531ce1c31e5870fa7258b7828af066a5f7b2dd5e847f95c453c0`
 - User operations: `119/119`
 - License: MIT
 
