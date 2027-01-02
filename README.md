@@ -78,8 +78,8 @@ See the [guide](docs/en/guide.md) for tracking settings, analytics, authenticati
 
 ## Contract
 
-- API contract: `1.18.0`
-- Contract SHA-256: `75931a4ec965531ce1c31e5870fa7258b7828af066a5f7b2dd5e847f95c453c0`
+- API contract: `1.19.0`
+- Contract SHA-256: `98c34d9eb8cb976622174f35b2f71ce43f891ccc4463d8a86d3676e234847db9`
 - User operations: `119/119`
 - License: MIT
 

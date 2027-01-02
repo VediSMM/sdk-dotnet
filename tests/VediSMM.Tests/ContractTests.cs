@@ -106,9 +106,9 @@ public sealed partial class ContractTests
         using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(
             Path.Combine(AppContext.BaseDirectory, "contract", "sdk-operations.json")));
 
-        Assert.Equal("1.18.0", manifest.RootElement.GetProperty("contract_version").GetString());
+        Assert.Equal("1.19.0", manifest.RootElement.GetProperty("contract_version").GetString());
         Assert.Equal(
-            "75931a4ec965531ce1c31e5870fa7258b7828af066a5f7b2dd5e847f95c453c0",
+            "98c34d9eb8cb976622174f35b2f71ce43f891ccc4463d8a86d3676e234847db9",
             manifest.RootElement.GetProperty("contract_sha256").GetString());
 
         Dictionary<string, JsonElement> operations = manifest.RootElement.GetProperty("operations")
