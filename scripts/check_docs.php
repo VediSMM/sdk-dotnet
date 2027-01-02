@@ -64,8 +64,8 @@ foreach ($manifest['operations'] ?? [] as $operation) {
         exit(1);
     }
 }
-if (count($seen) !== 119) {
-    fwrite(STDERR, sprintf("Documentation coverage must be 119/119, got %d\n", count($seen)));
+if (count($seen) !== 126) {
+    fwrite(STDERR, sprintf("Documentation coverage must be 126/126, got %d\n", count($seen)));
     exit(1);
 }
 
@@ -85,4 +85,4 @@ foreach ($requiredTrackingText as $file => $needles) {
     }
 }
 
-fwrite(STDOUT, "Documentation covers all 119 operations and tracking semantics in English and Russian.\n");
+fwrite(STDOUT, "Documentation covers all 126 operations and tracking semantics in English and Russian.\n");

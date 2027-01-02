@@ -82,7 +82,7 @@ public sealed partial class ContractTests
             .Order(StringComparer.Ordinal)
             .ToArray();
 
-        Assert.Equal(119, ids.Length);
+        Assert.Equal(126, ids.Length);
         Assert.Equal(ids, OperationCatalog.All.Keys.Order(StringComparer.Ordinal));
         Assert.DoesNotContain(ids, id => id.Contains("admin", StringComparison.OrdinalIgnoreCase));
 
@@ -106,15 +106,15 @@ public sealed partial class ContractTests
         using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(
             Path.Combine(AppContext.BaseDirectory, "contract", "sdk-operations.json")));
 
-        Assert.Equal("1.18.0", manifest.RootElement.GetProperty("contract_version").GetString());
+        Assert.Equal("1.20.0", manifest.RootElement.GetProperty("contract_version").GetString());
         Assert.Equal(
-            "75931a4ec965531ce1c31e5870fa7258b7828af066a5f7b2dd5e847f95c453c0",
+            "1bc1a3bc9b419509a78feac30e177260600c4b70338ca84c14ffeccb5a47ed28",
             manifest.RootElement.GetProperty("contract_sha256").GetString());
 
         Dictionary<string, JsonElement> operations = manifest.RootElement.GetProperty("operations")
             .EnumerateArray()
             .ToDictionary(operation => operation.GetProperty("operation_id").GetString()!, StringComparer.Ordinal);
-        Assert.Equal(119, operations.Count);
+        Assert.Equal(126, operations.Count);
         Assert.Equal(11, operations.Values.Count(operation =>
             operation.GetProperty("tag").GetString()!.StartsWith("Tracking ", StringComparison.Ordinal)));
         Assert.Equal(
@@ -205,7 +205,7 @@ public sealed partial class ContractTests
             }
         }
 
-        Assert.Equal(119, calls);
+        Assert.Equal(126, calls);
     }
 
     [Fact]

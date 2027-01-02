@@ -1,6 +1,6 @@
 # Справочник API .NET SDK
 
-Все 119 пользовательских операций доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.
+Все 126 пользовательских операций доступны как асинхронные методы с `Task<ApiResponse>`. Передавайте `CallOptions` и `CancellationToken`; административных методов в SDK нет.
 
 ## Система
 
@@ -154,9 +154,16 @@
 | Метод SDK | HTTP | Путь | Права |
 | --- | --- | --- | --- |
 | `sdk.Calendar.CommitCalendarImportAsync(options, cancellationToken)` | `POST` | `/calendar/import/commit` | `posts:publish`, `posts:write` |
+| `sdk.Calendar.CreateRssSourceAsync(options, cancellationToken)` | `POST` | `/rss/sources` | `posts:publish`, `posts:write` |
+| `sdk.Calendar.DeleteRssSourceAsync(options, cancellationToken)` | `DELETE` | `/rss/sources/{id}` | `posts:publish`, `posts:write` |
 | `sdk.Calendar.GetCalendarReadinessAsync(options, cancellationToken)` | `GET` | `/calendar/readiness` | `calendar:read` |
+| `sdk.Calendar.GetRssSourceAsync(options, cancellationToken)` | `GET` | `/rss/sources/{id}` | `posts:read` |
 | `sdk.Calendar.ListCalendarEventsAsync(options, cancellationToken)` | `GET` | `/calendar` | `calendar:read` |
+| `sdk.Calendar.ListRssSourcesAsync(options, cancellationToken)` | `GET` | `/rss/sources` | `posts:read` |
+| `sdk.Calendar.PauseRssSourceAsync(options, cancellationToken)` | `POST` | `/rss/sources/{id}/pause` | `posts:publish`, `posts:write` |
 | `sdk.Calendar.PreviewCalendarImportAsync(options, cancellationToken)` | `POST` | `/calendar/import/preview` | `posts:read` |
+| `sdk.Calendar.PreviewRssSourceAsync(options, cancellationToken)` | `POST` | `/rss/preview` | `posts:read` |
+| `sdk.Calendar.UpdateRssSourceAsync(options, cancellationToken)` | `PUT` | `/rss/sources/{id}` | `posts:publish`, `posts:write` |
 
 ## Projects
 

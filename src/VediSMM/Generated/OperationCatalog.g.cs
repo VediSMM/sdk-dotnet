@@ -7,7 +7,7 @@ using System.Collections.ObjectModel;
 
 namespace VediSMM;
 
-/// <summary>Canonical immutable user-operation catalog for API contract 1.18.0.</summary>
+/// <summary>Canonical immutable user-operation catalog for API contract 1.20.0.</summary>
 public static class OperationCatalog
 {
     private static readonly FrozenDictionary<string, ApiOperation> Operations =
@@ -28,6 +28,7 @@ public static class OperationCatalog
             ["createPluginPublicationDraft"] = new("createPluginPublicationDraft", "POST", "/plugin-publications/drafts", true, OperationCatalog.R("posts:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "etag_response", "idempotency_key", "service_unavailable")),
             ["createPostDraft"] = new("createPostDraft", "POST", "/posts", true, OperationCatalog.R("posts:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "etag_response", "idempotency_key", "service_unavailable")),
             ["createProject"] = new("createProject", "POST", "/projects", true, OperationCatalog.R("projects:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "etag_response", "service_unavailable")),
+            ["createRssSource"] = new("createRssSource", "POST", "/rss/sources", true, OperationCatalog.R("posts:publish", "posts:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "idempotency_key", "service_unavailable")),
             ["createTrackingLink"] = new("createTrackingLink", "POST", "/tracking-links", true, OperationCatalog.R("tracking:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "etag_response", "idempotency_key", "service_unavailable")),
             ["createWebhook"] = new("createWebhook", "POST", "/webhooks", true, OperationCatalog.R("webhooks:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "etag_response", "idempotency_key", "service_unavailable")),
             ["deleteContentTemplate"] = new("deleteContentTemplate", "DELETE", "/me/templates/{id}", true, OperationCatalog.R("profile:write"), OperationCatalog.R(), OperationCatalog.R("authenticated", "optimistic_concurrency", "service_unavailable")),
@@ -36,6 +37,7 @@ public static class OperationCatalog
             ["deleteMedia"] = new("deleteMedia", "DELETE", "/media/{id}", true, OperationCatalog.R("media:write"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["deletePostDraft"] = new("deletePostDraft", "DELETE", "/posts/{id}", true, OperationCatalog.R("posts:write"), OperationCatalog.R(), OperationCatalog.R("authenticated", "optimistic_concurrency", "service_unavailable")),
             ["deletePostEverywhere"] = new("deletePostEverywhere", "POST", "/posts/{id}/delete-everywhere", true, OperationCatalog.R("posts:publish"), OperationCatalog.R("application/json"), OperationCatalog.R("async_job", "authenticated", "idempotency_key", "service_unavailable")),
+            ["deleteRssSource"] = new("deleteRssSource", "DELETE", "/rss/sources/{id}", true, OperationCatalog.R("posts:publish", "posts:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "idempotency_key", "service_unavailable")),
             ["deleteWebhook"] = new("deleteWebhook", "DELETE", "/webhooks/{webhook_id}", true, OperationCatalog.R("webhooks:write"), OperationCatalog.R(), OperationCatalog.R("authenticated", "optimistic_concurrency", "service_unavailable")),
             ["disableTrackingLink"] = new("disableTrackingLink", "POST", "/tracking-links/{id}/disable", true, OperationCatalog.R("tracking:write"), OperationCatalog.R(), OperationCatalog.R("authenticated", "etag_response", "optimistic_concurrency", "service_unavailable")),
             ["disconnectAccount"] = new("disconnectAccount", "DELETE", "/accounts/{id}", true, OperationCatalog.R("accounts:write"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
@@ -62,6 +64,7 @@ public static class OperationCatalog
             ["getPost"] = new("getPost", "GET", "/posts/{id}", true, OperationCatalog.R("posts:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "etag_response", "service_unavailable")),
             ["getProject"] = new("getProject", "GET", "/projects/{project_id}", true, OperationCatalog.R("projects:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "etag_response", "service_unavailable")),
             ["getPublicationJob"] = new("getPublicationJob", "GET", "/jobs/{job_id}", true, OperationCatalog.R("jobs:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
+            ["getRssSource"] = new("getRssSource", "GET", "/rss/sources/{id}", true, OperationCatalog.R("posts:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["getSession"] = new("getSession", "GET", "/sessions/{id}", true, OperationCatalog.R("profile:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["getSignatures"] = new("getSignatures", "GET", "/me/signatures", true, OperationCatalog.R("profile:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["getSignedMediaContent"] = new("getSignedMediaContent", "GET", "/media-content", false, OperationCatalog.R(), OperationCatalog.R(), OperationCatalog.R("binary_response")),
@@ -87,6 +90,7 @@ public static class OperationCatalog
             ["listPosts"] = new("listPosts", "GET", "/posts", true, OperationCatalog.R("posts:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination", "service_unavailable")),
             ["listProjects"] = new("listProjects", "GET", "/projects", true, OperationCatalog.R("projects:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination", "service_unavailable")),
             ["listPublicationJobs"] = new("listPublicationJobs", "GET", "/jobs", true, OperationCatalog.R("jobs:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination", "service_unavailable")),
+            ["listRssSources"] = new("listRssSources", "GET", "/rss/sources", true, OperationCatalog.R("posts:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["listSessions"] = new("listSessions", "GET", "/sessions", true, OperationCatalog.R("profile:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["listTrackingAnalyticsLinks"] = new("listTrackingAnalyticsLinks", "GET", "/tracking-analytics/links", true, OperationCatalog.R("tracking:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination", "service_unavailable")),
             ["listTrackingAnalyticsPosts"] = new("listTrackingAnalyticsPosts", "GET", "/tracking-analytics/posts", true, OperationCatalog.R("tracking:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "cursor_pagination", "service_unavailable")),
@@ -97,9 +101,11 @@ public static class OperationCatalog
             ["login"] = new("login", "POST", "/auth/login", false, OperationCatalog.R(), OperationCatalog.R("application/json"), OperationCatalog.R("service_unavailable")),
             ["logout"] = new("logout", "POST", "/auth/logout", true, OperationCatalog.R("profile:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["logoutAll"] = new("logoutAll", "POST", "/auth/logout-all", true, OperationCatalog.R("profile:read"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
+            ["pauseRssSource"] = new("pauseRssSource", "POST", "/rss/sources/{id}/pause", true, OperationCatalog.R("posts:publish", "posts:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "idempotency_key", "service_unavailable")),
             ["ping"] = new("ping", "GET", "/ping", false, OperationCatalog.R(), OperationCatalog.R(), OperationCatalog.R()),
             ["preflightPluginPublication"] = new("preflightPluginPublication", "POST", "/plugin-publications/{id}/preflight", true, OperationCatalog.R("posts:read"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "service_unavailable")),
             ["previewCalendarImport"] = new("previewCalendarImport", "POST", "/calendar/import/preview", true, OperationCatalog.R("posts:read"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "service_unavailable")),
+            ["previewRssSource"] = new("previewRssSource", "POST", "/rss/preview", true, OperationCatalog.R("posts:read"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "service_unavailable")),
             ["publishPluginPublication"] = new("publishPluginPublication", "POST", "/plugin-publications/{id}/publish", true, OperationCatalog.R("posts:publish"), OperationCatalog.R("application/json"), OperationCatalog.R("async_job", "authenticated", "idempotency_key", "service_unavailable")),
             ["publishPost"] = new("publishPost", "POST", "/posts/{id}/publish", true, OperationCatalog.R("posts:publish"), OperationCatalog.R("application/json"), OperationCatalog.R("async_job", "authenticated", "idempotency_key", "service_unavailable")),
             ["recoverPostTarget"] = new("recoverPostTarget", "POST", "/posts/{id}/recover", true, OperationCatalog.R("posts:publish"), OperationCatalog.R("application/json"), OperationCatalog.R("async_job", "authenticated", "idempotency_key", "service_unavailable")),
@@ -128,13 +134,14 @@ public static class OperationCatalog
             ["updatePersonalToken"] = new("updatePersonalToken", "PATCH", "/personal-tokens/{id}", true, OperationCatalog.R("profile:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "service_unavailable")),
             ["updatePostDraft"] = new("updatePostDraft", "PATCH", "/posts/{id}", true, OperationCatalog.R("posts:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "etag_response", "optimistic_concurrency", "service_unavailable")),
             ["updateProject"] = new("updateProject", "PATCH", "/projects/{project_id}", true, OperationCatalog.R("projects:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "etag_response", "optimistic_concurrency", "service_unavailable")),
+            ["updateRssSource"] = new("updateRssSource", "PUT", "/rss/sources/{id}", true, OperationCatalog.R("posts:publish", "posts:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "idempotency_key", "service_unavailable")),
             ["updateWebhook"] = new("updateWebhook", "PATCH", "/webhooks/{webhook_id}", true, OperationCatalog.R("webhooks:write"), OperationCatalog.R("application/json"), OperationCatalog.R("authenticated", "etag_response", "optimistic_concurrency", "service_unavailable")),
             ["uploadMedia"] = new("uploadMedia", "POST", "/media", true, OperationCatalog.R("media:write"), OperationCatalog.R("multipart/form-data"), OperationCatalog.R("authenticated", "multipart_upload", "service_unavailable")),
             ["verifyAccount"] = new("verifyAccount", "POST", "/accounts/{id}/verify", true, OperationCatalog.R("accounts:write"), OperationCatalog.R(), OperationCatalog.R("authenticated", "service_unavailable")),
             ["verifyEmail"] = new("verifyEmail", "POST", "/auth/email/verify", false, OperationCatalog.R(), OperationCatalog.R("application/json"), OperationCatalog.R("service_unavailable")),
         }.ToFrozenDictionary(StringComparer.Ordinal);
 
-    /// <summary>Gets all 119 public user operations by canonical operation ID.</summary>
+    /// <summary>Gets all 126 public user operations by canonical operation ID.</summary>
     public static IReadOnlyDictionary<string, ApiOperation> All => Operations;
 
     internal static ReadOnlyCollection<string> R(params string[] values) => Array.AsReadOnly(values);

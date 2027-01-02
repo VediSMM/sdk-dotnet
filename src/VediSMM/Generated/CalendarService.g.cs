@@ -23,6 +23,26 @@ public sealed class CalendarService : ServiceBase
         CancellationToken cancellationToken = default) =>
         CallAsync("commitCalendarImport", options, cancellationToken);
 
+    /// <summary>Calls the canonical <c>createRssSource</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("createRssSource")]
+    public Task<ApiResponse> CreateRssSourceAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("createRssSource", options, cancellationToken);
+
+    /// <summary>Calls the canonical <c>deleteRssSource</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("deleteRssSource")]
+    public Task<ApiResponse> DeleteRssSourceAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("deleteRssSource", options, cancellationToken);
+
     /// <summary>Calls the canonical <c>getCalendarReadiness</c> operation.</summary>
     /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
     /// <param name="cancellationToken">Cooperative request cancellation.</param>
@@ -32,6 +52,16 @@ public sealed class CalendarService : ServiceBase
         CallOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync("getCalendarReadiness", options, cancellationToken);
+
+    /// <summary>Calls the canonical <c>getRssSource</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("getRssSource")]
+    public Task<ApiResponse> GetRssSourceAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("getRssSource", options, cancellationToken);
 
     /// <summary>Calls the canonical <c>listCalendarEvents</c> operation.</summary>
     /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
@@ -43,6 +73,26 @@ public sealed class CalendarService : ServiceBase
         CancellationToken cancellationToken = default) =>
         CallAsync("listCalendarEvents", options, cancellationToken);
 
+    /// <summary>Calls the canonical <c>listRssSources</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("listRssSources")]
+    public Task<ApiResponse> ListRssSourcesAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("listRssSources", options, cancellationToken);
+
+    /// <summary>Calls the canonical <c>pauseRssSource</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("pauseRssSource")]
+    public Task<ApiResponse> PauseRssSourceAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("pauseRssSource", options, cancellationToken);
+
     /// <summary>Calls the canonical <c>previewCalendarImport</c> operation.</summary>
     /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
     /// <param name="cancellationToken">Cooperative request cancellation.</param>
@@ -52,4 +102,24 @@ public sealed class CalendarService : ServiceBase
         CallOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync("previewCalendarImport", options, cancellationToken);
+
+    /// <summary>Calls the canonical <c>previewRssSource</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("previewRssSource")]
+    public Task<ApiResponse> PreviewRssSourceAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("previewRssSource", options, cancellationToken);
+
+    /// <summary>Calls the canonical <c>updateRssSource</c> operation.</summary>
+    /// <param name="options">Encoded path, query, headers, body, and call metadata.</param>
+    /// <param name="cancellationToken">Cooperative request cancellation.</param>
+    /// <returns>The successful response and transport metadata.</returns>
+    [ApiOperation("updateRssSource")]
+    public Task<ApiResponse> UpdateRssSourceAsync(
+        CallOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync("updateRssSource", options, cancellationToken);
 }
