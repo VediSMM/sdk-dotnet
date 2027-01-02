@@ -12,9 +12,9 @@ $operations = $manifest['operations'] ?? [];
 $contractVersion = $manifest['contract_version'] ?? null;
 $contractHash = $manifest['contract_sha256'] ?? null;
 if (!is_array($operations) || count($operations) !== 119
-    || $contractVersion !== '1.18.0'
-    || $contractHash !== '75931a4ec965531ce1c31e5870fa7258b7828af066a5f7b2dd5e847f95c453c0') {
-    throw new RuntimeException('The .NET generator requires the exact canonical 1.18.0/119-operation manifest.');
+    || $contractVersion !== '1.19.0'
+    || $contractHash !== '98c34d9eb8cb976622174f35b2f71ce43f891ccc4463d8a86d3676e234847db9') {
+    throw new RuntimeException('The .NET generator requires the exact canonical 1.19.0/119-operation manifest.');
 }
 
 $services = [
